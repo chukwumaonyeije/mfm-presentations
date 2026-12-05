@@ -42,7 +42,6 @@ export default async function HomePage() {
   const featuredArticle = highlightedDeck ? undefined : articles[0];
   const featuredPresentation = highlightedDeck ?? featuredArticle ?? presentations[0];
   const recentPresentations = presentations.slice(0, 4);
-  const datingToolkit = presentations.find((presentation) => presentation.href === 'decks/gestational-dating/index.html');
   const mortalityNavigator = microsites.find((resource) => resource.href.includes('maternal-mortality-interventions'));
   const curatedSlugs = ['basic-gdm', 'fetal-growth-restriction-patients', 'preeclampsia'];
   const clinicalEssentials = curatedSlugs
@@ -246,33 +245,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {datingToolkit && (
-        <section id="edd-checklist" aria-labelledby="edd-checklist-title" className="container mx-auto px-4 pb-8 pt-4">
-          <div className="card-glow rounded-3xl p-7 md:p-9">
-            <p className="section-kicker mb-4">Updated clinical toolkit · Sonographers and providers</p>
-            <h2 id="edd-checklist-title" className="mb-4 text-3xl font-bold text-white"
-              style={{ fontFamily: "var(--font-space-grotesk, 'Space Grotesk', sans-serif)" }}>
-              Verify the EDD: presentation, quiz and printable checklist
-            </h2>
-            <p className="mb-6 max-w-3xl text-base leading-7 text-slate-300">Review the dating history, retrieve the earliest reliable scan, and document the final EDD. The one-page checklist includes the dating documentation template.</p>
-            <div className="flex flex-wrap gap-4">
-              <a href={datingToolkit.href} className="feature-panel__link">
-                View presentation <ArrowRight className="h-4 w-4" />
-              </a>
-              {datingToolkit.quizHref && (
-                <a href={datingToolkit.quizHref} className="feature-panel__link">
-                  Take the 10-question quiz <ArrowRight className="h-4 w-4" />
-                </a>
-              )}
-              {datingToolkit.checklistHref && (
-                <a href={datingToolkit.checklistHref} target="_blank" rel="noopener noreferrer" aria-label="Open EDD checklist PDF in a new tab" className="feature-panel__link">
-                  Open EDD checklist (1-page PDF, new tab) <ArrowRight className="h-4 w-4" />
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="container mx-auto px-4 py-16">
         <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
