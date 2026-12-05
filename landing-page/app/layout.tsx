@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/Inter.ttf',
   variable: '--font-inter',
-  weight: ['300', '400', '500', '600'],
+  weight: '100 900',
+  display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
+const spaceGrotesk = localFont({
+  src: './fonts/SpaceGrotesk.ttf',
   variable: '--font-space-grotesk',
-  weight: ['400', '500', '600', '700'],
+  weight: '300 700',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
