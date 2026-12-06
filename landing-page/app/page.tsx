@@ -219,6 +219,11 @@ export default async function HomePage() {
                   Presentation PDF <ArrowRight className="h-4 w-4" />
                 </a>
               )}
+              {featuredPresentation.checklistHref && (
+                <a href={featuredPresentation.checklistHref} className="feature-panel__link" download>
+                  One-page checklist (PDF) <ArrowRight className="h-4 w-4" />
+                </a>
+              )}
               {featuredPresentation.patientPdfHref && (
                 <a href={featuredPresentation.patientPdfHref} className="feature-panel__link" target="_blank" rel="noopener noreferrer">
                   Patient counseling PDF <ArrowRight className="h-4 w-4" />
