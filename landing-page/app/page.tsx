@@ -221,7 +221,7 @@ export default async function HomePage() {
               )}
               {featuredPresentation.checklistHref && (
                 <a href={featuredPresentation.checklistHref} className="feature-panel__link" download>
-                  One-page checklist (PDF) <ArrowRight className="h-4 w-4" />
+                  Fillable checklist (PDF) <ArrowRight className="h-4 w-4" />
                 </a>
               )}
               {featuredPresentation.patientPdfHref && (
