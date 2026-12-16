@@ -22,6 +22,8 @@ for article in data.get('articles', []):
 
 # Presentations
 for p in presentations:
+    if p["href"].startswith(("http://", "https://")):
+        continue
     urls.append((f"/{p['href']}", '0.8'))
     if p.get('quizHref'):
         urls.append((f"/{p['quizHref']}", '0.7'))

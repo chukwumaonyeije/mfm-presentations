@@ -211,7 +211,8 @@ def main():
     with open(JSON_PATH, "r", encoding="utf-8") as fh:
         data = json.load(fh)
 
-    presentations = data["presentations"]
+    # External slideshows have no local HTML to update.
+    presentations = [p for p in data["presentations"] if not p["href"].startswith(("http://", "https://"))]
     today         = datetime.now().strftime("%Y-%m-%d")
 
     mode_label = " (FORCE — re-injecting all)" if force else ""
