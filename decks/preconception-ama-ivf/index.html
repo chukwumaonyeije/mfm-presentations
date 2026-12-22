@@ -53,6 +53,7 @@ li:before{top:1.25em}
 }
 @page{size:letter;margin:.55in}
 @media print{
+:root{color-scheme:light}
 body{background:white;color:#102636;font:12pt/1.35 Arial,sans-serif}
 .shell,dialog{display:none!important}
 #paper{display:block}
@@ -104,7 +105,7 @@ small{color:#075867;font-size:10pt}
       "url": "https://openmfm.org/og-image.png"
     }
   },
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-22",
   "inLanguage": "en",
   "audience": {
     "@type": "MedicalAudience",
@@ -157,6 +158,14 @@ const slides=[
 "Review each medicine with your care team. Keep taking prescribed medicines until you agree on any changes.",
 "Most people need 400 micrograms of folic acid daily starting at least one month before pregnancy. Check your prenatal vitamin.",
 "Choose regular activity you enjoy. Avoid alcohol and tobacco. We can help if quitting is difficult."],
+["Before transfer","Which daily habits can help me prepare?","Start with one change you can keep up, like a short walk after dinner.",
+"Ask your care team what weight goal makes sense for you and how it fits with your IVF timeline.",
+"Try adding vegetables and a source of protein, like beans or chicken, to a meal you already enjoy.",
+"Aim for at least 7 hours of sleep each night. Try to keep a regular bedtime and wake-up time."],
+["Before transfer","What if I have a chronic condition?","Getting it under control before pregnancy can lower the risk of complications for you and your baby.",
+"If you have high blood pressure, ask how often to check it at home and which readings mean you should call.",
+"If you have diabetes, review your A1C and set a blood sugar goal with your care team before transfer.",
+"If you have thyroid disease, ask when to recheck your levels and whether your treatment needs to change."],
 ["Before transfer","Should I transfer more than one embryo?","Transferring one embryo at a time lowers your chance of having twins.",
 "With twins, you’re more likely to develop high blood pressure and your babies are more likely to be born early.",
 "If testing shows the expected number of chromosomes, we recommend transferring one embryo, even after age 35.",
@@ -194,6 +203,10 @@ const sources=[
 ["ACOG & SMFM · Pregnancy at 35 or older","https://publications.smfm.org/publications/447-acog-smfm-obstetric-care-consensus-11-pregnancy-at/"],
 ["SMFM · Pregnancy after IVF","https://publications.smfm.org/publications/435-society-for-maternal-fetal-medicine-consult-series-60/"],
 ["ACOG & ASRM · Preparing for pregnancy","https://www.asrm.org/practice-guidance/practice-committee-documents/prepregnancy-counseling-2019/"],
+["CDC · Healthy eating and weight management","https://www.cdc.gov/healthy-weight-growth/healthy-eating/index.html"],
+["CDC · Sleep and healthy routines","https://www.cdc.gov/sleep/about/index.html"],
+["CDC · Blood pressure before and during pregnancy","https://www.cdc.gov/high-blood-pressure/about/high-blood-pressure-during-pregnancy.html"],
+["NIDDK · Planning a pregnancy with diabetes","https://www.niddk.nih.gov/health-information/diabetes/diabetes-pregnancy"],
 ["ASRM · Age and assisted reproduction","https://www.asrm.org/practice-guidance/ethics-opinions/assisted-reproduction-with-advancing-paternal-and-maternal-age-an-ethics-committee-opinion-2025/"],
 ["ASRM · Number of embryos to transfer","https://www.asrm.org/practice-guidance/practice-committee-documents/guidance-on-the-limits-to-the-number-of-embryos-to-transfer-a-committee-opinion-2021/"],
 ["CDC · Folic acid","https://www.cdc.gov/folic-acid/hcp/clinical-overview/index.html"],
@@ -238,8 +251,13 @@ main.ontouchend=e=>{
  if(Math.abs(dx)>Math.max(65,Math.abs(dy)*2))go(current-Math.sign(dx));
 };
 show();
-const titles=['Planning pregnancy with IVF at 35 or older','Preparing for embryo transfer','Pregnancy and birth after IVF'];
-get('paper').innerHTML=titles.map((title,i)=>`<section><small>OpenMFM   /   Patient FAQ   /   ${i+1} of 4</small><h2>${title}</h2>${slides.slice(i*4+1,i*4+5).map(([,q,...answers])=>'<h3>'+q+'</h3><p>'+answers.join(' ')+'</p>').join('')}</section>`).join('')+
+const pregnancyStart=slides.findIndex(([topic])=>topic==='Early pregnancy');
+const pages=[
+ ['Planning pregnancy with IVF at 35 or older',slides.slice(1,5)],
+ ['Preparing for embryo transfer',slides.slice(5,pregnancyStart)],
+ ['Pregnancy and birth after IVF',slides.slice(pregnancyStart,-1)]
+];
+get('paper').innerHTML=pages.map(([title,questions],i)=>`<section><small>OpenMFM   /   Patient FAQ   /   ${i+1} of 4</small><h2>${title}</h2>${questions.map(([,q,...answers])=>'<h3>'+q+'</h3><p>'+answers.join(' ')+'</p>').join('')}</section>`).join('')+
 `<section><small>OpenMFM   /   Patient FAQ   /   4 of 4</small><h2>My plan before embryo transfer</h2><p>Fill this in with your care team. Bring it to your fertility visit.</p>${['My biggest question','Medicines and vitamins to continue or change','Tests, goals and follow-up dates','When we’ll review readiness for transfer','Who to call after a positive pregnancy test','When to discuss aspirin and prenatal testing'].map(t=>'<h3>'+t+'</h3><div class="line"></div><div class="line"></div>').join('')}<h3>More information</h3><p>Read the <a style="color:#075867" href="${sources[1][1]}">SMFM recommendations for pregnancy after IVF</a>. Your clinician will tailor these recommendations to your health.</p></section>`;
 </script>
 </body>
