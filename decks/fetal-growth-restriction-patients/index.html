@@ -182,14 +182,7 @@
       font-size: 0.7em; color: var(--muted); pointer-events: none;
     }
 
-    /* OpenMFM back link */
-    #back-link {
-      position: fixed; bottom: 1.4em; left: 1.2em; z-index: 600;
-      background: rgba(13,17,23,0.88); backdrop-filter: blur(6px);
-      border: 1px solid rgba(57,208,180,0.35); border-radius: 8px;
-      padding: 5px 14px;
-    }
-    #back-link a { color: var(--accent-teal); text-decoration: none; font-size: 0.72em; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; }
+    #library-link { position: fixed; bottom: 2rem; left: 1rem; }
 
     /* Responsive */
     @media (max-width: 700px) {
@@ -203,7 +196,6 @@
       h2 { font-size: 1.2em; }
       .comp-table { font-size: 0.78em; }
       .comp-table th, .comp-table td { padding: 0.5em 0.6em; }
-      #back-link { display: none; }
     }
     /* 2026 refresh overrides */
     :root {
@@ -283,6 +275,23 @@
 
     .nav-btn:hover { background: rgba(31, 74, 116, 0.92); }
     #slide-counter { color: #dce8f7; font-weight: 600; }
+
+    #delivery-planning {
+      bottom: 5.25rem;
+      justify-content: safe center;
+      overflow-y: auto;
+      padding: 1rem clamp(1rem, 5vw, 4rem);
+    }
+    #delivery-planning > * { flex-shrink: 0; }
+    #delivery-planning .timing-source { margin-top: 1rem; font-size: 0.82rem; color: var(--muted); }
+    #delivery-planning:not(.active) a { visibility: hidden; }
+    #delivery-planning .slide-footer { position: static; width: 100%; max-width: 860px; margin-top: 1rem; }
+    @media (max-width: 700px) {
+      #nav { bottom: 2.75rem; gap: 0.5rem; white-space: nowrap; }
+      #library-link { bottom: 0.25rem; left: 50%; transform: translateX(-50%); }
+      #delivery-planning { bottom: 6.5rem; }
+      #delivery-planning .comp-table { font-size: 0.875rem; }
+    }
   </style>
 
 <!-- openmfm-seo-injected -->
@@ -325,7 +334,7 @@
       "url": "https://openmfm.org/og-image.png"
     }
   },
-  "dateModified": "2026-07-14",
+  "dateModified": "2026-12-22",
   "inLanguage": "en",
   "audience": {
     "@type": "MedicalAudience",
@@ -614,44 +623,45 @@
   </div>
 
   <!-- Slide 10: Delivery Timing -->
-  <div class="slide">
+  <div class="slide" id="delivery-planning">
     <div class="slide-label">Delivery Planning</div>
     <h2>When Is Delivery Recommended?</h2>
-    <p style="margin-bottom:1em;">Timing is guided by ACOG and SMFM guidelines and depends on how the placenta is functioning.</p>
+    <p style="margin-bottom:1em;">Doppler ultrasound checks blood flow in the umbilical artery. Your team may recommend earlier delivery if your health or your baby&#x2019;s tests raise concerns.</p>
     <table class="comp-table">
       <thead>
         <tr>
-          <th>Clinical Situation</th>
-          <th>Recommended Timing</th>
+          <th scope="col">What the tests show</th>
+          <th scope="col">Usual delivery timing</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>FGR with normal Doppler, no structural or genetic concerns</td>
-          <td><strong class="accent-green">37&#x2013;38 weeks</strong></td>
+          <td>Estimated weight between the 3rd and 10th percentiles with normal umbilical artery Doppler</td>
+          <td><strong class="accent-green">38&#x2013;39 weeks</strong></td>
         </tr>
         <tr>
-          <td>FGR &lt; 3rd percentile with normal Doppler</td>
+          <td>Estimated weight below the 3rd percentile with normal umbilical artery Doppler</td>
           <td><strong class="accent-green">37 weeks</strong></td>
         </tr>
         <tr>
-          <td>Elevated umbilical artery resistance (abnormal but not absent)</td>
-          <td><strong class="accent-amber">34&#x2013;37 weeks</strong></td>
+          <td>Decreased end-diastolic flow (blood still moves forward between heartbeats)</td>
+          <td><strong class="accent-amber">37 weeks</strong></td>
         </tr>
         <tr>
-          <td>Absent end-diastolic flow in umbilical artery</td>
-          <td><strong class="accent-amber">34 weeks</strong></td>
+          <td>Absent end-diastolic flow (blood flow stops just before the next heartbeat)</td>
+          <td><strong class="accent-amber">33&#x2013;34 weeks</strong></td>
         </tr>
         <tr>
-          <td>Reversed end-diastolic flow or abnormal ductus venosus</td>
-          <td><strong class="accent-red">30&#x2013;34 weeks (individualized)</strong></td>
+          <td>Reversed end-diastolic flow (blood flows backward just before the next heartbeat)</td>
+          <td><strong class="accent-red">30&#x2013;32 weeks</strong></td>
         </tr>
         <tr>
-          <td>Non-reassuring fetal testing (abnormal NST / BPP) at any gestational age</td>
-          <td><strong class="accent-red">Immediate evaluation &#x2014; delivery may be indicated</strong></td>
+          <td>Concerning results on a nonstress test or biophysical profile at any point in pregnancy</td>
+          <td><strong class="accent-red">Immediate evaluation. Delivery may be needed.</strong></td>
         </tr>
       </tbody>
     </table>
+    <p class="timing-source"><a class="accent-blue" href="https://pubmed.ncbi.nlm.nih.gov/32407785/">SMFM Consult Series #52</a>, recommendations <span style="white-space:nowrap">15&#x2013;18</span>.</p>
     <div class="slide-footer">
       <span>Atlanta Perinatal Associates</span>
       <span>Slide 10 of 14</span>
@@ -787,10 +797,6 @@
   <button class="nav-btn" id="btn-next" onclick="changeSlide(1)">Next &#x2192;</button>
 </div>
 
-<div id="back-link">
-  <a href="https://openmfm.org/library">&#x2190; OpenMFM Library</a>
-</div>
-
 <script>
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
@@ -825,14 +831,15 @@
     if (Math.abs(dx) > 40) changeSlide(dx > 0 ? 1 : -1);
   }, { passive: true });
 
-  // Init
-  showSlide(0);
+  // Let readers open the delivery table directly from the article.
+  const start = Array.from(slides).findIndex(slide => slide.id && '#' + slide.id === location.hash);
+  showSlide(start < 0 ? 0 : start);
 </script>
 
 
 
 <!-- openmfm-footer-injected -->
-<div style="position:fixed;bottom:16px;left:16px;z-index:9999;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(34,211,238,0.35);border-radius:8px;padding:5px 14px;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;">
+<div id="library-link" style="z-index:9999;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(34,211,238,0.35);border-radius:8px;padding:5px 14px;font-family:system-ui,-apple-system,sans-serif;pointer-events:auto;">
   <a href="https://openmfm.org/library" style="color:#22d3ee;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.02em;white-space:nowrap;">&#8592; OpenMFM Library</a>
 </div>
 </body>
