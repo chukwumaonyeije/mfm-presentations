@@ -18,6 +18,8 @@ interface Presentation {
   title: string;
   href: string;
   quizHref?: string;
+  patientHref?: string;
+  physicianHref?: string;
   pdfHref?: string;
   patientPdfHref?: string;
   checklistHref?: string;
@@ -29,6 +31,46 @@ interface Presentation {
 }
 
 type Microsite = Presentation;
+
+function RecentCard({ presentation, className, children, primary = false }: {
+  primary?: boolean;
+  presentation: Presentation;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const { href, patientHref, physicianHref } = presentation;
+  const companionHref = patientHref || physicianHref;
+  if (!companionHref) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+        {primary && (
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300">
+            View presentation
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        )}
+      </a>
+    );
+  }
+
+  const linkStyle = "inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:underline focus-visible:underline";
+  return (
+    <article className={className}>
+      {children}
+      <div className="mt-3 flex flex-wrap gap-x-5">
+        <a className={`${linkStyle} after:absolute after:inset-0`} href={href} target="_blank" rel="noopener noreferrer">
+          {patientHref ? 'Physician guide' : 'Patient guide'}
+          <ArrowRight className="h-4 w-4" />
+        </a>
+        <a className={`${linkStyle} relative`} href={companionHref} target="_blank" rel="noopener noreferrer">
+          {patientHref ? 'Patient guide' : 'Physician guide'}
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+    </article>
+  );
+}
 
 export default async function HomePage() {
   const jsonPath = path.join(process.cwd(), 'data', 'presentations.json');
@@ -275,10 +317,9 @@ export default async function HomePage() {
         </div>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           {recentPresentations[0] && (
-            <a
-              href={recentPresentations[0].href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <RecentCard
+              primary
+              presentation={recentPresentations[0]}
               className="recent-card recent-card--primary card-glow rounded-3xl p-7"
             >
               <div className="mb-5 flex items-center justify-between gap-3">
@@ -298,19 +339,13 @@ export default async function HomePage() {
                   </span>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300">
-                View presentation
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </a>
+            </RecentCard>
           )}
           <div className="grid gap-4">
             {recentPresentations.slice(1).map((presentation, index) => (
-              <a
-                href={presentation.href}
+              <RecentCard
+                presentation={presentation}
                 key={presentation.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="recent-card card-glow rounded-2xl p-5"
               >
                 <div className="mb-3 flex items-center justify-between gap-3">
@@ -328,7 +363,7 @@ export default async function HomePage() {
                     </span>
                   ))}
                 </div>
-              </a>
+              </RecentCard>
             ))}
           </div>
         </div>

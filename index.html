@@ -294,6 +294,36 @@
       gap: 8px;
       margin-top: 8px;
     }
+    /* Paired guides keep both audiences together above each card's downloads. */
+    .guide-pair { display: flex; flex-direction: column; }
+    .guide-pair .button-group {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .guide-pair .btn {
+      margin: 0;
+      padding: 10px 6px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .guide-pair .companion {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .guide-pair .btn-pdf { grid-column: 1 / -1; }
+    .guide-pair .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+    @media (max-width: 414px) {
+      main { padding-inline: 14px; }
+      .presentations { grid-template-columns: minmax(0, 1fr); }
+      .guide-pair { padding: 16px; }
+    }
     .resource-group {
       display: grid;
       gap: 8px;
@@ -514,6 +544,8 @@
     .site-nav a.nav-link:hover { color: var(--fg); }
     .site-nav a.nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
     @media (max-width: 600px) {
+      .filter-group { width: 100%; }
+      .filter-group .filter-select { flex: 1; min-width: 0; }
       .site-nav { padding: 0 12px; }
       .site-nav .nav-brand { font-size: 14px; }
       .site-nav a.nav-link { padding: 0 10px; font-size: 13px; }
@@ -618,14 +650,26 @@
     </div>
 
     <div class="presentations">
-      <div class="card has-pdf">
+      <div class="card has-pdf guide-pair">
         <h2>Previable PPROM Before 24 Weeks - MFM Physician Guide</h2>
         <p>A 24-slide case for maternal-fetal medicine physicians. Review maternal safety, survival estimates from the Berlin cohort, medication timing and follow-up before neonatal intervention.</p>
         <div><span class="tag">Previable PPROM</span><span class="tag">Periviable Birth</span><span class="tag">Maternal Morbidity</span><span class="tag">Provider Education</span></div>
         <div class="button-group">
-          <a class="btn" href="decks/previable-pprom-mfm/index.html">Open physician guide</a>
+          <a class="btn" href="decks/previable-pprom-mfm/index.html">Physician guide</a>
+          <a class="btn companion" href="decks/periviable-pprom-patient-guide/index.html">Patient guide</a>
           <a class="btn btn-pdf" href="decks/previable-pprom-mfm/previable-pprom.pdf" download>Download slides (PDF)</a>
           <a class="btn btn-pdf" href="decks/previable-pprom-mfm/consultation.pdf" download>Consultation and schedule (PDF)</a>
+        </div>
+      </div>
+      <div class="card has-pdf guide-pair">
+        <h2>When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education</h2>
+        <p>A guide for patients whose water breaks around 24 weeks or earlier. Learn when to get urgent help, how the timing of a leak affects lung growth and what to ask about pregnancy options and newborn care.</p>
+        <div><span class="tag">Periviable PPROM</span><span class="tag">Preterm Birth</span><span class="tag">Newborn Care</span><span class="tag">Patient Education</span></div>
+        <div class="button-group">
+          <a class="btn" href="decks/periviable-pprom-patient-guide/index.html">Patient guide</a>
+          <a class="btn companion" href="decks/previable-pprom-mfm/index.html">Physician guide</a>
+          <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/patient-guide.pdf" download>Download guide (PDF)</a>
+          <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/questions.pdf" download>Questions for your team (PDF)</a>
         </div>
       </div>
       <div class="card has-pdf">
@@ -635,16 +679,6 @@
         <div class="button-group">
           <a class="btn" href="decks/fetal-lower-urinary-tract-obstruction/index.html">Open the 26-slide presentation</a>
           <a class="btn btn-pdf" href="decks/fetal-lower-urinary-tract-obstruction/OpenMFM-Fetal-LUTO.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
-        </div>
-      </div>
-      <div class="card has-pdf">
-        <h2>When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education</h2>
-        <p>A guide for patients whose water breaks around 24 weeks or earlier. Learn when to get urgent help, how the timing of a leak affects lung growth and what to ask about pregnancy options and newborn care.</p>
-        <div><span class="tag">Periviable PPROM</span><span class="tag">Preterm Birth</span><span class="tag">Newborn Care</span><span class="tag">Patient Education</span></div>
-        <div class="button-group">
-          <a class="btn" href="decks/periviable-pprom-patient-guide/index.html">Open patient guide</a>
-          <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/patient-guide.pdf" download>Download guide (PDF)</a>
-          <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/questions.pdf" download>Questions for your team (PDF)</a>
         </div>
       </div>
       <div class="card has-pdf">
