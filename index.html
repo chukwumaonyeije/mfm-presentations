@@ -294,7 +294,34 @@
       gap: 8px;
       margin-top: 8px;
     }
-    /* Paired guides keep both audiences together above each card's downloads. */
+    /* Two 350px cards plus the 24px gap. When only one matches a filter,
+       the remaining card occupies a single slot in the library. */
+    .presentations {
+      container-type: inline-size;
+      grid-auto-flow: row dense;
+    }
+    .guide-set { display: contents; }
+    @container (min-width: 724px) {
+      .guide-set:not(:has(.hidden)) {
+        display: grid;
+        grid-column: span 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto 1fr auto auto;
+        column-gap: 24px;
+      }
+      @supports (grid-template-rows: subgrid) {
+        .guide-set:not(:has(.hidden)) > .guide-pair {
+          display: grid;
+          grid-row: span 4;
+          grid-template-rows: subgrid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .guide-set > .guide-pair .button-group {
+          margin-top: 0;
+          align-self: start;
+        }
+      }
+    }
     .guide-pair { display: flex; flex-direction: column; }
     .guide-pair .button-group {
       margin-top: auto;
@@ -317,7 +344,8 @@
       color: var(--accent);
       border: 1px solid var(--accent);
     }
-    .guide-pair .btn-pdf { grid-column: 1 / -1; }
+    .guide-pair .button-group > :nth-child(n+3) { grid-column: 1 / -1; }
+    .guide-pair .earlier-edition { background: var(--panel); color: var(--fg); border: 1px solid var(--line); }
     .guide-pair .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
     @media (max-width: 414px) {
       main { padding-inline: 14px; }
@@ -650,26 +678,28 @@
     </div>
 
     <div class="presentations">
-      <div class="card has-pdf guide-pair">
-        <h2>Previable PPROM Before 24 Weeks - MFM Physician Guide</h2>
-        <p>A 24-slide case for maternal-fetal medicine physicians. Review maternal safety, survival estimates from the Berlin cohort, medication timing and follow-up before neonatal intervention.</p>
-        <div><span class="tag">Previable PPROM</span><span class="tag">Periviable Birth</span><span class="tag">Maternal Morbidity</span><span class="tag">Provider Education</span></div>
-        <div class="button-group">
-          <a class="btn" href="decks/previable-pprom-mfm/index.html">Physician guide</a>
-          <a class="btn companion" href="decks/periviable-pprom-patient-guide/index.html">Patient guide</a>
-          <a class="btn btn-pdf" href="decks/previable-pprom-mfm/previable-pprom.pdf" download>Download slides (PDF)</a>
-          <a class="btn btn-pdf" href="decks/previable-pprom-mfm/consultation.pdf" download>Consultation and schedule (PDF)</a>
+      <div class="guide-set">
+        <div class="card has-pdf guide-pair">
+          <h2>Previable PPROM Before 24 Weeks - MFM Physician Guide</h2>
+          <p>A 24-slide case for maternal-fetal medicine physicians. Review maternal safety, survival estimates from the Berlin cohort, medication timing and follow-up before neonatal intervention.</p>
+          <div><span class="tag">Previable PPROM</span><span class="tag">Periviable Birth</span><span class="tag">Maternal Morbidity</span><span class="tag">Provider Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/previable-pprom-mfm/index.html" title="Previable PPROM Before 24 Weeks - MFM Physician Guide" aria-label="Physician guide — Previable PPROM Before 24 Weeks - MFM Physician Guide">Physician guide</a>
+            <a class="btn companion" href="decks/periviable-pprom-patient-guide/index.html" title="When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education" aria-label="Patient guide — When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education">Patient guide</a>
+            <a class="btn btn-pdf" href="decks/previable-pprom-mfm/previable-pprom.pdf" download>Download slides (PDF)</a>
+            <a class="btn btn-pdf" href="decks/previable-pprom-mfm/consultation.pdf" download>Consultation and schedule (PDF)</a>
+          </div>
         </div>
-      </div>
-      <div class="card has-pdf guide-pair">
-        <h2>When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education</h2>
-        <p>A guide for patients whose water breaks around 24 weeks or earlier. Learn when to get urgent help, how the timing of a leak affects lung growth and what to ask about pregnancy options and newborn care.</p>
-        <div><span class="tag">Periviable PPROM</span><span class="tag">Preterm Birth</span><span class="tag">Newborn Care</span><span class="tag">Patient Education</span></div>
-        <div class="button-group">
-          <a class="btn" href="decks/periviable-pprom-patient-guide/index.html">Patient guide</a>
-          <a class="btn companion" href="decks/previable-pprom-mfm/index.html">Physician guide</a>
-          <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/patient-guide.pdf" download>Download guide (PDF)</a>
-          <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/questions.pdf" download>Questions for your team (PDF)</a>
+        <div class="card has-pdf guide-pair">
+          <h2>When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education</h2>
+          <p>A guide for patients whose water breaks around 24 weeks or earlier. Learn when to get urgent help, how the timing of a leak affects lung growth and what to ask about pregnancy options and newborn care.</p>
+          <div><span class="tag">Periviable PPROM</span><span class="tag">Preterm Birth</span><span class="tag">Newborn Care</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/periviable-pprom-patient-guide/index.html" title="When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education" aria-label="Patient guide — When Your Water Breaks Around 24 Weeks (Periviable PPROM) - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/previable-pprom-mfm/index.html" title="Previable PPROM Before 24 Weeks - MFM Physician Guide" aria-label="Physician guide — Previable PPROM Before 24 Weeks - MFM Physician Guide">Physician guide</a>
+            <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/patient-guide.pdf" download>Download guide (PDF)</a>
+            <a class="btn btn-pdf" href="decks/periviable-pprom-patient-guide/questions.pdf" download>Questions for your team (PDF)</a>
+          </div>
         </div>
       </div>
       <div class="card has-pdf">
@@ -681,42 +711,80 @@
           <a class="btn btn-pdf" href="decks/fetal-lower-urinary-tract-obstruction/OpenMFM-Fetal-LUTO.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
         </div>
       </div>
-      <div class="card has-pdf">
-        <h2>Planning for Birth with Placenta Accreta Spectrum (PAS) - Patient Guide</h2>
-        <p>Learn what a possible PAS diagnosis means, who will help plan your birth and when to get urgent help. Download the illustrated guide and a two-page call plan with questions for your next visit.</p>
-        <div><span class="tag">Placenta Accreta Spectrum</span><span class="tag">PAS</span><span class="tag">Birth Planning</span><span class="tag">Multidisciplinary Care</span><span class="tag">Patient Education</span></div>
-        <div class="button-group">
-          <a class="btn" href="decks/placenta-accreta-birth-planning-patient-guide/index.html">Open patient guide</a>
-          <a class="btn btn-pdf" href="decks/placenta-accreta-birth-planning-patient-guide/planning-for-birth-with-placenta-accreta.pdf" download>Download guide (PDF)</a>
-          <a class="btn btn-pdf" href="decks/placenta-accreta-birth-planning-patient-guide/pas-call-plan-and-visit-questions.pdf" download>Call plan &amp; questions (PDF)</a>
+      <div class="guide-set">
+        <div class="card has-pdf guide-pair">
+          <h2>Planning for Birth with Placenta Accreta Spectrum (PAS) - Patient Guide</h2>
+          <p>Learn what a possible PAS diagnosis means, who will help plan your birth and when to get urgent help. Download the illustrated guide and a two-page call plan with questions for your next visit.</p>
+          <div><span class="tag">Placenta Accreta Spectrum</span><span class="tag">PAS</span><span class="tag">Birth Planning</span><span class="tag">Multidisciplinary Care</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/placenta-accreta-birth-planning-patient-guide/index.html" title="Planning for Birth with Placenta Accreta Spectrum (PAS) - Patient Guide" aria-label="Patient guide — Planning for Birth with Placenta Accreta Spectrum (PAS) - Patient Guide">Patient guide</a>
+            <a class="btn companion" href="decks/placenta-accreta-multidisciplinary-management/index.html" title="Placenta Accreta Spectrum: Multidisciplinary Management from Referral Through Recovery" aria-label="Physician guide — Placenta Accreta Spectrum: Multidisciplinary Management from Referral Through Recovery">Physician guide</a>
+            <a class="btn btn-pdf" href="decks/placenta-accreta-birth-planning-patient-guide/planning-for-birth-with-placenta-accreta.pdf" download>Download guide (PDF)</a>
+            <a class="btn btn-pdf" href="decks/placenta-accreta-birth-planning-patient-guide/pas-call-plan-and-visit-questions.pdf" download>Call plan &amp; questions (PDF)</a>
+          </div>
+        </div>
+        <div class="card has-pdf guide-pair">
+          <h2>Placenta Accreta Spectrum: Multidisciplinary Management from Referral Through Recovery</h2>
+          <p>Follow two clinical cases through referral, delivery planning and unexpected placenta accreta spectrum (PAS). Practice a pre-incision huddle, coordinate hemorrhage response and hand off postoperative care.</p>
+          <div><span class="tag">Placenta Accreta Spectrum</span><span class="tag">Multidisciplinary Care</span><span class="tag">Obstetric Hemorrhage</span><span class="tag">Cesarean Hysterectomy</span><span class="tag">Provider Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/placenta-accreta-multidisciplinary-management/index.html" title="Placenta Accreta Spectrum: Multidisciplinary Management from Referral Through Recovery" aria-label="Physician guide — Placenta Accreta Spectrum: Multidisciplinary Management from Referral Through Recovery">Physician guide</a>
+            <a class="btn companion" href="decks/placenta-accreta-birth-planning-patient-guide/index.html" title="Planning for Birth with Placenta Accreta Spectrum (PAS) - Patient Guide" aria-label="Patient guide — Planning for Birth with Placenta Accreta Spectrum (PAS) - Patient Guide">Patient guide</a>
+            <a class="btn btn-pdf" href="decks/placenta-accreta-multidisciplinary-management/placenta-accreta-team-management.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
+          </div>
         </div>
       </div>
-      <div class="card has-pdf">
-        <h2>Placenta Accreta Spectrum: Multidisciplinary Management from Referral Through Recovery</h2>
-        <p>Follow two clinical cases through referral, delivery planning and unexpected placenta accreta spectrum (PAS). Practice a pre-incision huddle, coordinate hemorrhage response and hand off postoperative care.</p>
-        <div><span class="tag">Placenta Accreta Spectrum</span><span class="tag">Multidisciplinary Care</span><span class="tag">Obstetric Hemorrhage</span><span class="tag">Cesarean Hysterectomy</span><span class="tag">Provider Education</span></div>
-        <div class="button-group">
-          <a class="btn" href="decks/placenta-accreta-multidisciplinary-management/index.html">Open presentation</a>
-          <a class="btn btn-pdf" href="decks/placenta-accreta-multidisciplinary-management/placenta-accreta-team-management.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
+      <div class="guide-set">
+        <div class="card has-pdf guide-pair">
+          <h2>Management of Intrahepatic Cholestasis of Pregnancy (ICP) - Provider Education</h2>
+          <p>A clinical protocol for OB/GYN and MFM providers based on SMFM Consult #53. Review testing for suspected ICP, ursodiol dosing, fetal surveillance and delivery timing by peak bile acid level. Includes a handoff checklist and printable PDF.</p>
+          <div><span class="tag">Cholestasis</span><span class="tag">Bile Acids</span><span class="tag">Delivery Timing</span><span class="tag">SMFM Consult #53</span><span class="tag">Provider Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/intrahepatic-cholestasis-of-pregnancy-protocol/index.html" title="Management of Intrahepatic Cholestasis of Pregnancy (ICP) - Provider Education" aria-label="Physician guide — Management of Intrahepatic Cholestasis of Pregnancy (ICP) - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/cholestasis-of-pregnancy-icp/cholestasis-pregnancy-patient-education.html" title="Cholestasis of Pregnancy (ICP) - Patient Education" aria-label="Patient guide — Cholestasis of Pregnancy (ICP) - Patient Education">Patient guide</a>
+            <a class="btn btn-pdf" href="decks/intrahepatic-cholestasis-of-pregnancy-protocol/OpenMFM-ICP-Management.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>Cholestasis of Pregnancy (ICP) - Patient Education</h2>
+          <p>Comprehensive patient guide to intrahepatic cholestasis of pregnancy (ICP), covering what ICP is, why bile acids build up in the third trimester, the hallmark symptom of intense palms-and-soles itching, diagnosis by serum bile acid levels, treatment with ursodeoxycholic acid (UDCA), serial monitoring with NSTs and labs, delivery timing by severity (mild 37–39 wks, moderate 36–39 wks, severe ~36 wks), risks to baby, post-delivery recovery, and recurrence risk in future pregnancies.</p>
+          <div>
+                  <span class="tag">Cholestasis</span>
+                  <span class="tag">ICP</span>
+                  <span class="tag">Liver Disease</span>
+                  <span class="tag">Third Trimester</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/cholestasis-of-pregnancy-icp/cholestasis-pregnancy-patient-education.html" title="Cholestasis of Pregnancy (ICP) - Patient Education" aria-label="Patient guide — Cholestasis of Pregnancy (ICP) - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/intrahepatic-cholestasis-of-pregnancy-protocol/index.html" title="Management of Intrahepatic Cholestasis of Pregnancy (ICP) - Provider Education" aria-label="Physician guide — Management of Intrahepatic Cholestasis of Pregnancy (ICP) - Provider Education">Physician guide</a>
+          </div>
         </div>
       </div>
-      <div class="card has-pdf">
-        <h2>Management of Intrahepatic Cholestasis of Pregnancy (ICP) - Provider Education</h2>
-        <p>A clinical protocol for OB/GYN and MFM providers based on SMFM Consult #53. Review testing for suspected ICP, ursodiol dosing, fetal surveillance and delivery timing by peak bile acid level. Includes a handoff checklist and printable PDF.</p>
-        <div><span class="tag">Cholestasis</span><span class="tag">Bile Acids</span><span class="tag">Delivery Timing</span><span class="tag">SMFM Consult #53</span><span class="tag">Provider Education</span></div>
-        <div class="button-group">
-          <a class="btn" href="decks/intrahepatic-cholestasis-of-pregnancy-protocol/index.html">Open presentation</a>
-          <a class="btn btn-pdf" href="decks/intrahepatic-cholestasis-of-pregnancy-protocol/OpenMFM-ICP-Management.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
+      <div class="guide-set">
+        <div class="card has-pdf guide-pair">
+          <h2>Circumvallate Placenta on Your 20-Week Ultrasound - Patient Education</h2>
+          <p>What does a possible fold at the edge of the placenta mean? See how the ultrasound findings guide follow-up, when to call your maternity team and what to ask at your next visit.</p>
+          <div><span class="tag">Circumvallate Placenta</span><span class="tag">Anatomy Scan</span><span class="tag">Fetal Growth</span><span class="tag">Prenatal Ultrasound</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/circumvallate-placenta-patient-guide/index.html" title="Circumvallate Placenta on Your 20-Week Ultrasound - Patient Education" aria-label="Patient guide — Circumvallate Placenta on Your 20-Week Ultrasound - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/obesity-circumvallate/obesity-circumvallate.html" title="Obesity &amp; Circumvallate Placenta" aria-label="Physician guide — Obesity &amp; Circumvallate Placenta">Physician guide</a>
+            <a class="btn btn-pdf" href="decks/circumvallate-placenta-patient-guide/circumvallate-placenta-patient-guide.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
+            <a class="btn btn-pdf" href="decks/circumvallate-placenta-patient-guide/circumvallate-placenta-appointment-questions.pdf" target="_blank" rel="noopener noreferrer">Appointment questions</a>
+          </div>
         </div>
-      </div>
-      <div class="card has-pdf">
-        <h2>Circumvallate Placenta on Your 20-Week Ultrasound - Patient Education</h2>
-        <p>What does a possible fold at the edge of the placenta mean? See how the ultrasound findings guide follow-up, when to call your maternity team and what to ask at your next visit.</p>
-        <div><span class="tag">Circumvallate Placenta</span><span class="tag">Anatomy Scan</span><span class="tag">Fetal Growth</span><span class="tag">Prenatal Ultrasound</span><span class="tag">Patient Education</span></div>
-        <div class="button-group">
-          <a class="btn" href="decks/circumvallate-placenta-patient-guide/index.html">Open presentation</a>
-          <a class="btn btn-pdf" href="decks/circumvallate-placenta-patient-guide/circumvallate-placenta-patient-guide.pdf" target="_blank" rel="noopener noreferrer">Printable PDF</a>
-          <a class="btn btn-pdf" href="decks/circumvallate-placenta-patient-guide/circumvallate-placenta-appointment-questions.pdf" target="_blank" rel="noopener noreferrer">Appointment questions</a>
+        <div class="card guide-pair">
+          <h2>Obesity & Circumvallate Placenta</h2>
+          <p>Clinical presentation on obesity in pregnancy and circumvallate placenta, including risks, complications, and management strategies.</p>
+          <div>
+                  <span class="tag">Obesity</span>
+                  <span class="tag">Placental Abnormalities</span>
+                  <span class="tag">Risk Assessment</span><span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/obesity-circumvallate/obesity-circumvallate.html" title="Obesity &amp; Circumvallate Placenta" aria-label="Physician guide — Obesity &amp; Circumvallate Placenta">Physician guide</a>
+            <a class="btn companion" href="decks/circumvallate-placenta-patient-guide/index.html" title="Circumvallate Placenta on Your 20-Week Ultrasound - Patient Education" aria-label="Patient guide — Circumvallate Placenta on Your 20-Week Ultrasound - Patient Education">Patient guide</a>
+          </div>
         </div>
       </div>
       <div class="card has-pdf">
@@ -740,7 +808,32 @@
           <a class="btn btn-pdf" href="decks/chronic-hypertension-diagnosis/quiz.pdf">Printable quiz</a>
         </div>
       </div>
-<div class="card has-pdf"><h2>Preconception Counseling for AMA and IVF - Patient Education</h2><p>A patient FAQ for planning pregnancy with IVF at age 35 or older. Discuss egg age, transfer readiness, prenatal testing, aspirin and delivery, then complete a printable visit plan.</p><div><span class="tag">Advanced Maternal Age</span><span class="tag">IVF</span><span class="tag">Preconception Counseling</span><span class="tag">Patient Education</span></div><div class="button-group"><a class="btn" href="decks/preconception-ama-ivf/index.html">View Presentation</a><a class="btn btn-pdf" href="decks/preconception-ama-ivf/visit-guide.pdf">Visit PDF</a></div></div>
+      <div class="guide-set">
+        <div class="card has-pdf guide-pair">
+          <h2>Preconception Counseling for AMA and IVF - Patient Education</h2>
+          <p>A patient FAQ for planning pregnancy with IVF at age 35 or older. Discuss egg age, transfer readiness, prenatal testing, aspirin and delivery, then complete a printable visit plan.</p>
+          <div><span class="tag">Advanced Maternal Age</span><span class="tag">IVF</span><span class="tag">Preconception Counseling</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/preconception-ama-ivf/index.html" title="Preconception Counseling for AMA and IVF - Patient Education" aria-label="Patient guide — Preconception Counseling for AMA and IVF - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/preconception-counseling/preconception_counseling_guide.html" title="Preconception Counseling Before Assisted Reproduction - Provider Education" aria-label="Physician guide — Preconception Counseling Before Assisted Reproduction - Provider Education">Physician guide</a>
+            <a class="btn btn-pdf" href="decks/preconception-ama-ivf/visit-guide.pdf">Visit PDF</a>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>Preconception Counseling Before Assisted Reproduction - Provider Education</h2>
+          <p>Provider-focused preconception counseling deck for IVF, ICSI, IUI, donor gametes, embryo transfer, and gestational carrier planning. Covers medical optimization, medication review, genetic counseling, multifetal risk reduction, PGT limitations, and pregnancy surveillance after conception.</p>
+          <div>
+                  <span class="tag">Preconception Counseling</span>
+                  <span class="tag">Assisted Reproduction</span>
+                  <span class="tag">IVF</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/preconception-counseling/preconception_counseling_guide.html" title="Preconception Counseling Before Assisted Reproduction - Provider Education" aria-label="Physician guide — Preconception Counseling Before Assisted Reproduction - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/preconception-ama-ivf/index.html" title="Preconception Counseling for AMA and IVF - Patient Education" aria-label="Patient guide — Preconception Counseling for AMA and IVF - Patient Education">Patient guide</a>
+          </div>
+        </div>
+      </div>
 <div class="card"><h2>Young-Onset Type 2 Diabetes and Pregnancy - Patient Education</h2><p>A 12-slide patient guide to type 2 diabetes diagnosed before age 25, pregnancy study findings, and care planning. Uses plain language, out-of-100 comparisons, and questions for your care team.</p><div><span class="tag new-badge">Recently Added</span><span class="tag">Type 2 Diabetes</span><span class="tag">Young-Onset Diabetes</span><span class="tag">Pregnancy</span><span class="tag">Patient Education</span></div><a class="btn" href="decks/young-onset-type-2-diabetes-patient-guide/index.html">View Presentation</a></div>
 <div class="card has-pdf"><h2>Hypertensive Disorders After Early-Onset FGR - Provider Education</h2><p>A 22-slide MFM evidence review of Sabag et al. (2026): subsequent hypertensive disorders after early-onset FGR, adjusted associations, model limitations, and guideline-based clinical application. Includes interactive cases, speaker notes, linked references, and a printable PDF.</p><div><span class="tag">Fetal Growth Restriction</span><span class="tag">Preeclampsia</span><span class="tag">Umbilical Artery Doppler</span><span class="tag">Journal Club</span><span class="tag">Provider Education</span></div><div class="button-group"><a class="btn" href="decks/hypertensive-disorders-early-onset-fgr/index.html">View Presentation</a><a class="btn btn-pdf" href="decks/hypertensive-disorders-early-onset-fgr/hypertensive-disorders-early-onset-fgr.pdf">Presentation PDF</a></div></div>
 
@@ -752,11 +845,62 @@
       </div>
 
       <div class="card has-pdf" style="border:2px solid var(--accent)"><h2>Pregnancy With Fontan Circulation - Provider Education</h2><p>A 30-slide MFM presentation using a synthetic teaching scenario on Fontan physiology, pregnancy risk assessment, tachycardia evaluation, maternal and fetal surveillance, delivery planning, and postpartum care. Includes a 10-question case-based quiz with explanations, linked references, and a printable PDF.</p><div><span class="tag">✦ Featured</span><span class="tag">Fontan Circulation</span><span class="tag">Congenital Heart Disease</span><span class="tag">Cardio-Obstetrics</span><span class="tag">Provider Education</span></div><div class="button-group"><a class="btn" href="decks/fontan-circulation-pregnancy/index.html">View Presentation</a><a class="btn btn-quiz" href="decks/fontan-circulation-pregnancy/quiz.html">Take the 10-question quiz</a><a class="btn btn-pdf" href="decks/fontan-circulation-pregnancy/fontan-circulation-pregnancy.pdf">Presentation PDF</a><a class="btn btn-pdf" href="decks/fontan-circulation-pregnancy/fontan-pregnancy-checklist.pdf" download>Fillable checklist (PDF)</a></div></div>
-      <div class="card has-pdf"><h2>Suspected Klinefelter Syndrome: Prenatal Diagnosis - Patient Education</h2><p>A patient-friendly guide to a high-risk XXY screening result: diagnostic testing choices, ultrasound limitations, possible outcomes, and a clear follow-up plan. Includes interactive comparisons and printable appointment questions.</p><div><span class="tag">Klinefelter Syndrome</span><span class="tag">Prenatal Diagnosis</span><span class="tag">NIPT</span><span class="tag">Patient Education</span></div><div class="button-group"><a href="decks/suspected-klinefelter-syndrome-patient-guide/index.html" class="btn">View Presentation</a><a href="decks/suspected-klinefelter-syndrome-patient-guide/patient-guide.pdf" class="btn btn-pdf">Patient Guide PDF</a></div></div>
+      <div class="guide-set">
+        <div class="card has-pdf guide-pair">
+          <h2>Suspected Klinefelter Syndrome: Prenatal Diagnosis - Patient Education</h2>
+          <p>A patient-friendly guide to a high-risk XXY screening result: diagnostic testing choices, ultrasound limitations, possible outcomes, and a clear follow-up plan. Includes interactive comparisons and printable appointment questions.</p>
+          <div><span class="tag">Klinefelter Syndrome</span><span class="tag">Prenatal Diagnosis</span><span class="tag">NIPT</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/suspected-klinefelter-syndrome-patient-guide/index.html" title="Suspected Klinefelter Syndrome: Prenatal Diagnosis - Patient Education" aria-label="Patient guide — Suspected Klinefelter Syndrome: Prenatal Diagnosis - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/nipt-possible-xxy-management/index.html" title="Possible 47,XXY on NIPT - Provider Education" aria-label="Physician guide — Possible 47,XXY on NIPT - Provider Education">Physician guide</a>
+            <a href="decks/suspected-klinefelter-syndrome-patient-guide/patient-guide.pdf" class="btn btn-pdf">Patient Guide PDF</a>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>Possible 47,XXY on NIPT - Provider Education</h2>
+          <p>Clinical MFM slide deck: management after NIPT suggests possible 47,XXY, covering diagnostic options, counseling, and key clinical considerations.</p>
+          <div>
+                  <span class="tag">NIPT</span>
+                  <span class="tag">47,XXY</span>
+                  <span class="tag">Klinefelter Syndrome</span>
+                  <span class="tag">Prenatal Genetics</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/nipt-possible-xxy-management/index.html" title="Possible 47,XXY on NIPT - Provider Education" aria-label="Physician guide — Possible 47,XXY on NIPT - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/suspected-klinefelter-syndrome-patient-guide/index.html" title="Suspected Klinefelter Syndrome: Prenatal Diagnosis - Patient Education" aria-label="Patient guide — Suspected Klinefelter Syndrome: Prenatal Diagnosis - Patient Education">Patient guide</a>
+          </div>
+        </div>
+      </div>
         <div class="card"><h2>Polyhydramnios: Understanding Extra Fluid - Patient Education</h2><p>An illustrated patient guide to extra fluid around the baby when no cause has been found: ultrasound measurements, follow-up, treatment, birth planning, and warning signs.</p><div><span class="tag">Polyhydramnios</span><span class="tag">Amniotic Fluid</span><span class="tag">Prenatal Ultrasound</span><span class="tag">Patient Education</span></div><a href="decks/polyhydramnios-patient-guide/index.html" class="btn">View Presentation</a><a href="decks/polyhydramnios-patient-guide/presentation.pdf" class="btn btn-pdf">Presentation PDF</a></div>
 <div class="card"><h2>Prenatal Diagnosis: Suspected Imperforate Anus - Patient Education</h2><p>An 18-slide patient guide to a suspected ultrasound finding: targeted MFM assessment, testing choices, birth planning, newborn examination, treatment, and follow-up. Includes diagrams, questions for your care team, references, and print/PDF support.</p><div><span class="tag">Imperforate Anus</span><span class="tag">Fetal Anomalies</span><span class="tag">Prenatal Diagnosis</span><span class="tag">Patient Education</span></div><a href="decks/prenatal-imperforate-anus-patient-guide/index.html" class="btn">View Presentation</a></div>
       <div class="card has-pdf" style="border:2px solid var(--accent)"><h2>RVUs and Medical Billing in the MFM Clinic - Physician and APP Education</h2><p>A 28-slide MFM clinic guide to RVUs, E/M, fetal imaging, co-management and physician–APP billing. Includes separate 12-question physician and APP tracks (16 unique cases), explanations, missed-question retries and printable PDFs.</p><div><span class="tag">✦ Featured</span><span class="tag">RVUs</span><span class="tag">Medical Billing</span><span class="tag">MFM APPs</span><span class="tag">Provider Education</span></div><div class="button-group"><a class="btn" href="decks/rvu-medical-billing-mfm/index.html">View 28-slide presentation</a><a class="btn btn-quiz" href="decks/rvu-medical-billing-mfm/quiz.html?track=physician">MFM physician quiz</a><a class="btn btn-quiz" href="decks/rvu-medical-billing-mfm/quiz.html?track=app">MFM APP quiz</a><a class="btn btn-pdf" href="decks/rvu-medical-billing-mfm/presentation.pdf">Presentation PDF</a><a class="btn btn-pdf" href="decks/rvu-medical-billing-mfm/answer-key.pdf">Quiz answer key PDF</a></div></div>
-      <div class="card"><h2>Iron-Deficiency Anemia in Pregnancy - Patient Education</h2><p>A clear 23-slide patient guide to low iron in pregnancy: blood tests, iron pills, food choices, side effects, IV iron, transfusions, follow-up, warning signs, and questions for your care team.</p><div><span class="tag">Iron Deficiency</span><span class="tag">Anemia in Pregnancy</span><span class="tag">IV Iron</span><span class="tag">Nutrition</span><span class="tag">Patient Education</span></div><div class="button-group"><a class="btn" href="decks/iron-deficiency-anemia-pregnancy-patient-guide/index.html">View Presentation</a></div></div>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Iron-Deficiency Anemia in Pregnancy - Patient Education</h2>
+          <p>A clear 23-slide patient guide to low iron in pregnancy: blood tests, iron pills, food choices, side effects, IV iron, transfusions, follow-up, warning signs, and questions for your care team.</p>
+          <div><span class="tag">Iron Deficiency</span><span class="tag">Anemia in Pregnancy</span><span class="tag">IV Iron</span><span class="tag">Nutrition</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/iron-deficiency-anemia-pregnancy-patient-guide/index.html" title="Iron-Deficiency Anemia in Pregnancy - Patient Education" aria-label="Patient guide — Iron-Deficiency Anemia in Pregnancy - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/iron-deficiency-anemia/index.html" title="Iron Deficiency Anemia in Pregnancy - Provider Education" aria-label="Physician guide — Iron Deficiency Anemia in Pregnancy - Provider Education">Physician guide</a>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>Iron Deficiency Anemia in Pregnancy - Provider Education</h2>
+          <p>Clinician-focused guide on iron deficiency anemia in pregnancy. Covers trimester-specific diagnostic thresholds, iron studies workup, maternal-fetal implications, and evidence-based treatment guidelines for oral, intravenous iron, and blood transfusion.</p>
+          <div>
+                  <span class="tag">Iron Deficiency</span>
+                  <span class="tag">Anemia</span>
+                  <span class="tag">Iron Studies</span>
+                  <span class="tag">Intravenous Iron</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/iron-deficiency-anemia/index.html" title="Iron Deficiency Anemia in Pregnancy - Provider Education" aria-label="Physician guide — Iron Deficiency Anemia in Pregnancy - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/iron-deficiency-anemia-pregnancy-patient-guide/index.html" title="Iron-Deficiency Anemia in Pregnancy - Patient Education" aria-label="Patient guide — Iron-Deficiency Anemia in Pregnancy - Patient Education">Patient guide</a>
+          </div>
+        </div>
+      </div>
       <div class="card"><h2>Prenatal Exome Sequencing in Structurally Normal Fetuses: Critical Appraisal - Provider Education</h2><p>A 40-slide OpenMFM evidence review of Sotiriadis et al. (2025): prenatal exome yield, confidence intervals, variant interpretation, clinical utility, counseling, and isolated FGR.</p><div><span class="tag">Prenatal Genetics</span><span class="tag">Exome Sequencing</span><span class="tag">Critical Appraisal</span><span class="tag">Journal Club</span><span class="tag">Provider Education</span></div><div class="button-group"><a class="btn" href="decks/prenatal-exome-normal-fetus/index.html">View Presentation</a><a class="btn" href="decks/prenatal-exome-normal-fetus/prenatal-exome-critical-appraisal.pdf" target="_blank" rel="noopener">View PDF</a></div></div>
       <div class="card has-pdf"><h2>Pregnancy with a Higher BMI - Patient Education</h2><p>A respectful patient guide to pregnancy with obesity, including BMI 40 or higher: prenatal checks, nutrition, induction choices, birth planning, and postpartum recovery.</p><div><span class="tag">Obesity in Pregnancy</span><span class="tag">Class III Obesity</span><span class="tag">Labor Induction</span><span class="tag">Patient Education</span></div><div class="button-group"><a href="decks/obesity-in-pregnancy-patient-guide/index.html" class="btn">View Presentation</a><a href="decks/obesity-in-pregnancy-patient-guide/presentation.pdf" class="btn btn-pdf" target="_blank" rel="noopener noreferrer">Presentation PDF</a></div></div>
       <div class="card"><h2>Placental Variations: Understanding Your Ultrasound - Patient Education</h2><p>A visual patient guide to a folded placental edge and an extra placental lobe. Explains ultrasound checks, individualized follow-up, birth planning, warning symptoms, and questions for your MFM specialist.</p><div><span class="tag">Placental Variations</span><span class="tag">Circumvallate Placenta</span><span class="tag">Succenturiate Lobe</span><span class="tag">Vasa Previa</span><span class="tag">Patient Education</span></div><a href="decks/placental-variations-patient-guide/index.html" class="btn">View Presentation</a></div>
@@ -768,32 +912,172 @@
         <div><span class="tag">Maternal Mortality</span><span class="tag">Global Health</span><span class="tag">Interactive Slideshow</span><span class="tag">Provider Education</span></div>
         <div class="button-group"><a class="btn" href="https://manus.im/share/file/b69e2697-c8f7-45c2-b7bb-732e53c8f8a2" target="_blank" rel="noopener noreferrer">Open interactive slideshow on Manus</a><a class="btn" href="microsites/maternal-mortality-interventions/index.html#navigator">Launch systems navigator</a></div>
       </div>
-      <div class="card has-pdf"><h2>Preeclampsia Prevention: A Shared Plan - Patient and Provider Education</h2><p>A 26-slide MARP presentation pairing patient education with a provider toolkit for Nadia Kendrick's doctoral quality improvement project. Includes a paper chart workflow for patients, front-office staff, doctors and APPs.</p><div><span class="tag">Preeclampsia</span><span class="tag">Low-Dose Aspirin</span><span class="tag">Quality Improvement</span><span class="tag">Patient Education</span><span class="tag">Provider Education</span></div><div class="button-group"><a href="decks/preeclampsia-prevention-kendrick/index.html" class="btn">View Presentation</a><a href="decks/preeclampsia-prevention-kendrick/resources/presentation.pdf" class="btn btn-pdf" target="_blank" rel="noopener">Presentation PDF</a></div><div class="resource-group"><div class="resource-title">Printable paper workflow tools</div><a href="decks/preeclampsia-prevention-kendrick/resources/chart-checklist.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">Chart Checklist (3 pages)</a><a href="decks/preeclampsia-prevention-kendrick/resources/audit-worksheet.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">De-identified Audit Worksheet</a></div></div>
+      <div class="guide-set">
+        <div class="card has-pdf guide-pair">
+          <h2>Preeclampsia Prevention: A Shared Plan - Patient and Provider Education</h2>
+          <p>A 26-slide MARP presentation pairing patient education with a provider toolkit for Nadia Kendrick's doctoral quality improvement project. Includes a paper chart workflow for patients, front-office staff, doctors and APPs.</p>
+          <div><span class="tag">Preeclampsia</span><span class="tag">Low-Dose Aspirin</span><span class="tag">Quality Improvement</span><span class="tag">Patient Education</span><span class="tag">Provider Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/preeclampsia-prevention-kendrick/index.html" title="Preeclampsia Prevention: A Shared Plan - Patient and Provider Education" aria-label="Patient guide — Preeclampsia Prevention: A Shared Plan - Patient and Provider Education">Patient guide</a>
+            <a class="btn companion" href="decks/preeclampsia/index.html" title="Preeclampsia - Provider Education" aria-label="Physician guide — Preeclampsia - Provider Education">Physician guide</a>
+            <a href="decks/preeclampsia-prevention-kendrick/resources/presentation.pdf" class="btn btn-pdf" target="_blank" rel="noopener">Presentation PDF</a>
+            <div class="resource-group"><div class="resource-title">Printable paper workflow tools</div><a href="decks/preeclampsia-prevention-kendrick/resources/chart-checklist.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">Chart Checklist (3 pages)</a><a href="decks/preeclampsia-prevention-kendrick/resources/audit-worksheet.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">De-identified Audit Worksheet</a></div>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>Preeclampsia - Provider Education</h2>
+          <p>Evidence-based clinical update on preeclampsia: pathophysiology, ACOG 2019 diagnostic criteria, severe features, aspirin prophylaxis (ASPRE trial), surveillance, acute BP management, magnesium sulfate, delivery timing, HELLP syndrome, postpartum management, and long-term cardiovascular risk counseling.</p>
+          <div>
+                  <span class="tag">Preeclampsia</span>
+                  <span class="tag">Hypertension</span>
+                  <span class="tag">HELLP Syndrome</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/preeclampsia/index.html" title="Preeclampsia - Provider Education" aria-label="Physician guide — Preeclampsia - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/preeclampsia-prevention-kendrick/index.html" title="Preeclampsia Prevention: A Shared Plan - Patient and Provider Education" aria-label="Patient guide — Preeclampsia Prevention: A Shared Plan - Patient and Provider Education">Patient guide</a>
+          </div>
+        </div>
+      </div>
       <div class="card has-pdf" style="border: 2px solid var(--accent);"><h2>Billing for Follow-up Fetal Echocardiography - Sonographer and Clinician Education</h2><p>A 25-slide clinical, operational, and billing guide for billers, sonographers, MFM physicians, and APPs: CPT 76826 + 76828 + 93325 coding triads, baseline prerequisite rules, Doppler requirements, same-day dual encounters with Modifier 59, and audit defense checklists. Includes a 10-question interactive quiz and four printable PDF job aids.</p><div><span class="tag new-badge">Recently Added</span><span class="tag">Fetal Echocardiography</span><span class="tag">CPT 76826</span><span class="tag">CPT 76828</span><span class="tag">CPT 93325</span><span class="tag">Coding Compliance</span><span class="tag">Sonographer Education</span><span class="tag">Provider Education</span><span class="tag">Printable PDFs</span></div><div class="button-group"><a href="decks/billing-followup-fetal-echocardiography/index.html" class="btn">View Presentation</a><a href="decks/billing-followup-fetal-echocardiography/quiz.html" class="btn btn-quiz">Take the 10-question quiz</a></div><div class="resource-group"><div class="resource-title">Printable fetal echo resources</div><a href="decks/billing-followup-fetal-echocardiography/resources/follow-up-echo-checklist-one-page.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">Follow-up Echo Checklist (1 page)</a><a href="decks/billing-followup-fetal-echocardiography/resources/follow-up-echo-guide-four-page.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">Follow-up Echo Guide (4 pages)</a><a href="decks/billing-followup-fetal-echocardiography/resources/color-vs-spectral-doppler-quick-reference-one-page.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">Color vs Spectral Doppler Quick Reference (1 page)</a><a href="decks/billing-followup-fetal-echocardiography/resources/color-vs-spectral-doppler-guide-seven-page.pdf" class="btn btn-pdf btn-resource" target="_blank" rel="noopener">Color vs Spectral Doppler Full Guide (7 pages)</a></div></div>
-      <div class="card"><h2>Fetal Pericardial Effusion: Diagnosis, Hallmarks and Troubleshooting - Sonographer and Clinician Education</h2><p>A 29-slide illustrated guide for sonographers, MFM physicians and APPs: diagnostic hallmarks, acquisition, artifacts, workup, surveillance and prognosis. Includes a 10-question interactive quiz with explanations, score, review and retake.</p><div><span class="tag">Fetal Echocardiography</span><span class="tag">Pericardial Effusion</span><span class="tag">Ultrasound QA</span><span class="tag">Provider Education</span><span class="tag">Sonographer Education</span></div><div class="button-group"><a href="decks/fetal-pericardial-effusion/index.html" class="btn">View Presentation</a><a href="decks/fetal-pericardial-effusion/quiz.html" class="btn btn-quiz">Take the 10-question quiz</a></div></div>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Fetal Pericardial Effusion: Diagnosis, Hallmarks and Troubleshooting - Sonographer and Clinician Education</h2>
+          <p>A 29-slide illustrated guide for sonographers, MFM physicians and APPs: diagnostic hallmarks, acquisition, artifacts, workup, surveillance and prognosis. Includes a 10-question interactive quiz with explanations, score, review and retake.</p>
+          <div><span class="tag">Fetal Echocardiography</span><span class="tag">Pericardial Effusion</span><span class="tag">Ultrasound QA</span><span class="tag">Provider Education</span><span class="tag">Sonographer Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/fetal-pericardial-effusion/index.html" title="Fetal Pericardial Effusion: Diagnosis, Hallmarks and Troubleshooting - Sonographer and Clinician Education" aria-label="Physician guide — Fetal Pericardial Effusion: Diagnosis, Hallmarks and Troubleshooting - Sonographer and Clinician Education">Physician guide</a>
+            <a class="btn companion" href="decks/pericardial-effusion/fetal_pericardial_effusion_patient_education-new.html" title="Fetal Pericardial Effusion - Patient Education" aria-label="Patient guide — Fetal Pericardial Effusion - Patient Education">Patient guide</a>
+            <a href="decks/fetal-pericardial-effusion/quiz.html" class="btn btn-quiz">Take the 10-question quiz</a>
+          </div>
+        </div>
+        <div class="card has-infographic guide-pair">
+          <h2>Fetal Pericardial Effusion - Patient Education</h2>
+          <p>Patient-friendly guide to understanding fetal pericardial effusion, including what it means, causes, monitoring strategies, potential complications, and management approaches during pregnancy.</p>
+          <div>
+                  <span class="infographic-badge">Infographic Available</span>
+                  <span class="tag">Pericardial Effusion</span>
+                  <span class="tag">Fetal Cardiology</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/pericardial-effusion/fetal_pericardial_effusion_patient_education-new.html" title="Fetal Pericardial Effusion - Patient Education" aria-label="Patient guide — Fetal Pericardial Effusion - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/fetal-pericardial-effusion/index.html" title="Fetal Pericardial Effusion: Diagnosis, Hallmarks and Troubleshooting - Sonographer and Clinician Education" aria-label="Physician guide — Fetal Pericardial Effusion: Diagnosis, Hallmarks and Troubleshooting - Sonographer and Clinician Education">Physician guide</a>
+            <a class="btn earlier-edition" href="decks/pericardial-effusion/index.html">Earlier patient guide</a>
+            <a href="decks/pericardial-effusion/Infographic Creator-effusion2.html" target="_blank" class="btn btn-infographic">View Infographic</a>
+          </div>
+        </div>
+      </div>
       <div class="card"><h2>PAIR Study: Predicting Delivery Timing with Ultrasound AI - Provider Education</h2><p>A 15-slide critical appraisal of the PAIR study: ultrasound-only delivery prediction, model retraining, prediction error, preterm birth classification, and the distinction between delivery timing and gestational dating.</p><div><span class="tag">Artificial Intelligence</span><span class="tag">Ultrasound</span><span class="tag">Preterm Birth</span><span class="tag">Journal Club</span><span class="tag">Provider Education</span></div><a href="decks/pair-study/index.html" class="btn">View Presentation</a></div>
       <div class="card"><h2>Rescue Cerclage: Helping Your Pregnancy Continue - Patient Education</h2><p>A 17-slide illustrated patient discussion of emergency cervical cerclage: choices, expected benefits, risks, recovery, urgent symptoms, and stitch removal. Includes a printable care-plan page and linked references.</p><div><span class="tag">Cervical Insufficiency</span><span class="tag">Rescue Cerclage</span><span class="tag">Preterm Birth</span><span class="tag">Patient Education</span></div><a href="decks/rescue-cerclage-patient-guide/index.html" class="btn">View Presentation</a></div>
-      <div class="card"><h2>Management and Timing of Delivery in MCDA Twins - Provider Education</h2><p>A 24-slide discussion for MFM physicians and APPs: selective FGR types, conditional delivery windows, surveillance, escalation, fetal therapy, and evidence controversies. Includes a six-question interactive quiz with explanations, score, and retake.</p><div><span class="tag">Monochorionic Twins</span><span class="tag">Selective FGR</span><span class="tag">Delivery Timing</span><span class="tag">Provider Education</span></div><div class="button-group"><a href="decks/mcda-twins-management-delivery/index.html" class="btn">View Presentation</a><a href="decks/mcda-twins-management-delivery/quiz.html" class="btn btn-quiz">Take the 6-question quiz</a></div></div>
-      <div class="card"><h2>Prenatal Diagnosis of Tetralogy of Fallot - Clinician and Sonographer Education</h2><p>A 26-slide practical guide to prenatal TOF: diagnostic views, scanning tips and pitfalls, variants, genetics, surveillance, delivery planning, and evidence appraisal. Includes a six-question interactive quiz with answer explanations, final score, and retake.</p><div><span class="tag">Tetralogy of Fallot</span><span class="tag">Fetal Echocardiography</span><span class="tag">Prenatal Diagnosis</span><span class="tag">Sonographer Education</span><span class="tag">Provider Education</span></div><div class="button-group"><a href="decks/tetralogy-of-fallot-prenatal-diagnosis/index.html" class="btn">View Presentation</a><a href="decks/tetralogy-of-fallot-prenatal-diagnosis/quiz.html" class="btn">Take the 6-question quiz</a></div></div>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Management and Timing of Delivery in MCDA Twins - Provider Education</h2>
+          <p>A 24-slide discussion for MFM physicians and APPs: selective FGR types, conditional delivery windows, surveillance, escalation, fetal therapy, and evidence controversies. Includes a six-question interactive quiz with explanations, score, and retake.</p>
+          <div><span class="tag">Monochorionic Twins</span><span class="tag">Selective FGR</span><span class="tag">Delivery Timing</span><span class="tag">Provider Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/mcda-twins-management-delivery/index.html" title="Management and Timing of Delivery in MCDA Twins - Provider Education" aria-label="Physician guide — Management and Timing of Delivery in MCDA Twins - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/mcda-twins/index.html" title="MCDA Twin Pregnancy Counseling" aria-label="Patient guide — MCDA Twin Pregnancy Counseling">Patient guide</a>
+            <a href="decks/mcda-twins-management-delivery/quiz.html" class="btn btn-quiz">Take the 6-question quiz</a>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>MCDA Twin Pregnancy Counseling</h2>
+          <p>Patient counseling for monochorionic-diamniotic (MCDA) twin pregnancies: why ACOG recommends closer monitoring, the every-2-week ultrasound plan from ~16 weeks, screening for TTTS, TAPS, and selective growth restriction, weekly fetal checks from 32 weeks, and SMFM/ISUOG delivery timing windows.</p>
+          <div>
+                  <span class="tag">Twin Pregnancy</span>
+                  <span class="tag">MCDA</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/mcda-twins/index.html" title="MCDA Twin Pregnancy Counseling" aria-label="Patient guide — MCDA Twin Pregnancy Counseling">Patient guide</a>
+            <a class="btn companion" href="decks/mcda-twins-management-delivery/index.html" title="Management and Timing of Delivery in MCDA Twins - Provider Education" aria-label="Physician guide — Management and Timing of Delivery in MCDA Twins - Provider Education">Physician guide</a>
+          </div>
+        </div>
+      </div>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Prenatal Diagnosis of Tetralogy of Fallot - Clinician and Sonographer Education</h2>
+          <p>A 26-slide practical guide to prenatal TOF: diagnostic views, scanning tips and pitfalls, variants, genetics, surveillance, delivery planning, and evidence appraisal. Includes a six-question interactive quiz with answer explanations, final score, and retake.</p>
+          <div><span class="tag">Tetralogy of Fallot</span><span class="tag">Fetal Echocardiography</span><span class="tag">Prenatal Diagnosis</span><span class="tag">Sonographer Education</span><span class="tag">Provider Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/tetralogy-of-fallot-prenatal-diagnosis/index.html" title="Prenatal Diagnosis of Tetralogy of Fallot - Clinician and Sonographer Education" aria-label="Physician guide — Prenatal Diagnosis of Tetralogy of Fallot - Clinician and Sonographer Education">Physician guide</a>
+            <a class="btn companion" href="decks/avsd-tof-physiology-patient/index.html" title="Tetralogy of Fallot: Understanding Your Baby’s Heart - Patient Education" aria-label="Patient guide — Tetralogy of Fallot: Understanding Your Baby’s Heart - Patient Education">Patient guide</a>
+            <a href="decks/tetralogy-of-fallot-prenatal-diagnosis/quiz.html" class="btn">Take the 6-question quiz</a>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>Tetralogy of Fallot: Understanding Your Baby’s Heart - Patient Education</h2>
+          <p>A 16-slide guide for families after a prenatal TOF diagnosis: heart anatomy, fetal echo, genetic testing choices, birth planning, surgery, lifelong care, and questions for the MFM team.</p>
+          <div><span class="tag">Tetralogy of Fallot</span><span class="tag">Congenital Heart Disease</span><span class="tag">Prenatal Genetics</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/avsd-tof-physiology-patient/index.html" title="Tetralogy of Fallot: Understanding Your Baby’s Heart - Patient Education" aria-label="Patient guide — Tetralogy of Fallot: Understanding Your Baby’s Heart - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/tetralogy-of-fallot-prenatal-diagnosis/index.html" title="Prenatal Diagnosis of Tetralogy of Fallot - Clinician and Sonographer Education" aria-label="Physician guide — Prenatal Diagnosis of Tetralogy of Fallot - Clinician and Sonographer Education">Physician guide</a>
+          </div>
+        </div>
+      </div>
       <div class="card" style="border: 2px solid var(--accent);"><h2>Herpes Zoster (Shingles) in Pregnancy - Provider Education</h2><p>A 15-slide clinical update on herpes zoster (shingles) in pregnancy, emphasizing localized first-trimester disease: distinguishing zoster from primary varicella, fetal counseling, antiviral regimens and first-trimester safety data, escalation red flags, and postpartum vaccination planning. Based on CDC, RCOG Green-top Guideline 13, and key cohort evidence.</p><div><span class="tag">Herpes Zoster</span><span class="tag">Varicella-Zoster Virus</span><span class="tag">Antiviral Therapy</span><span class="tag">Provider Education</span></div><a class="btn" href="decks/herpes-zoster-pregnancy/index.html">View Presentation</a></div>
       <div class="card" style="border: 2px solid var(--accent);"><h2>Opioid Dependence in Pregnancy: Why Treatment Beats Stopping - Patient Education</h2><p>A 22-slide patient guide to the withdrawal-versus-maintenance decision: why medically supervised withdrawal is discouraged, how methadone and buprenorphine compare for the newborn and for staying in treatment, what to expect from newborn withdrawal, labor pain relief, breastfeeding, and the fourth trimester. Includes plain-language explanations and 24 linked references.</p><div><span class="tag">Opioid Dependence</span><span class="tag">Methadone</span><span class="tag">Buprenorphine</span><span class="tag">Newborn Withdrawal</span><span class="tag">Patient Education</span></div><a class="btn" href="decks/opioid-dependence-pregnancy-patient-guide/index.html">View Presentation</a></div>
-      <div class="card" style="border: 2px solid var(--accent);"><h2>Opioid Use Disorder and Pregnancy - Patient Education</h2><p>A 20-slide patient guide to treatment during pregnancy: methadone and buprenorphine, newborn withdrawal, breastfeeding, birth and pain planning, naloxone, and ongoing recovery support. Includes linked references and printable questions for your MFM specialist.</p><div><span class="tag">Opioid Use Disorder</span><span class="tag">Methadone</span><span class="tag">Buprenorphine</span><span class="tag">Newborn Withdrawal</span><span class="tag">Patient Education</span></div><a class="btn" href="decks/opioid-use-disorder-pregnancy-patient-guide/index.html">View Presentation</a></div>
+      <div class="guide-set">
+        <div class="card guide-pair" style="border: 2px solid var(--accent);">
+          <h2>Opioid Use Disorder and Pregnancy - Patient Education</h2>
+          <p>A 20-slide patient guide to treatment during pregnancy: methadone and buprenorphine, newborn withdrawal, breastfeeding, birth and pain planning, naloxone, and ongoing recovery support. Includes linked references and printable questions for your MFM specialist.</p>
+          <div><span class="tag">Opioid Use Disorder</span><span class="tag">Methadone</span><span class="tag">Buprenorphine</span><span class="tag">Newborn Withdrawal</span><span class="tag">Patient Education</span></div>
+          <div class="button-group">
+            <a class="btn" href="decks/opioid-use-disorder-pregnancy-patient-guide/index.html" title="Opioid Use Disorder and Pregnancy - Patient Education" aria-label="Patient guide — Opioid Use Disorder and Pregnancy - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/opioid-use-disorder-nows/index.html" title="Opioid Use Disorder &amp; NOWS in Pregnancy - Provider Education" aria-label="Physician guide — Opioid Use Disorder &amp; NOWS in Pregnancy - Provider Education">Physician guide</a>
+          </div>
+        </div>
+        <div class="card guide-pair">
+          <h2>Opioid Use Disorder &amp; NOWS in Pregnancy - Provider Education</h2>
+          <p>Evidence-based clinical guide to opioid use disorder (OUD) and neonatal opioid withdrawal syndrome (NOWS) in pregnancy: placental transfer, NOWS symptoms, obstetric complications, analgesic hierarchy, and postpartum surveillance. Based on ACOG, SMFM, and SAMHSA guidelines.</p>
+          <div>
+                  <span class="tag">Opioid Use Disorder</span>
+                  <span class="tag">NOWS</span>
+                  <span class="tag">Substance Use in Pregnancy</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/opioid-use-disorder-nows/index.html" title="Opioid Use Disorder &amp; NOWS in Pregnancy - Provider Education" aria-label="Physician guide — Opioid Use Disorder &amp; NOWS in Pregnancy - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/opioid-use-disorder-pregnancy-patient-guide/index.html" title="Opioid Use Disorder and Pregnancy - Patient Education" aria-label="Patient guide — Opioid Use Disorder and Pregnancy - Patient Education">Patient guide</a>
+          </div>
+        </div>
+      </div>
       <div class="card" style="border: 2px solid var(--accent);"><h2>Pregnancy After Cancer: Your Plan for Pregnancy and Birth - Patient Education</h2><p>A 21-slide patient guide to pregnancy after cancer: planning with your care team, medicine review, fertility, treatment-specific monitoring, warning signs, birth, feeding, and recovery. Includes the 2026 POSITIVE trial update, linked references, and printable questions for your MFM specialist.</p><div><span class="tag">Cancer Survivorship</span><span class="tag">Pregnancy Planning</span><span class="tag">High-Risk Pregnancy</span><span class="tag">Patient Education</span></div><a class="btn" href="decks/pregnancy-after-cancer-patient-guide/index.html">View Presentation</a></div>
       <div class="card" style="border: 2px solid var(--accent);"><h2>Placental Pathology and Congenital Heart Defects - Provider Education</h2><p>An 18-slide MFM evidence review of Doiron et al. (2026): blinded placental pathology, fetal versus maternal vascular malperfusion, adjusted associations, FGR, and the placenta–fetal heart axis. Includes critical appraisal, clinical implications, original diagrams, and linked references.</p><div><span class="tag">Placental Pathology</span><span class="tag">Congenital Heart Defects</span><span class="tag">Fetal Vascular Malperfusion</span><span class="tag">Journal Club</span><span class="tag">Provider Education</span></div><a class="btn" href="decks/placental-pathology-congenital-heart-defects/index.html">View Presentation</a></div>
-      <div class="card" style="border: 2px solid var(--accent);">
-        <h2>Your Water Broke Early: PPROM at 27 Weeks - Patient Education</h2>
-        <p>A bedside guide for a patient admitted with preterm prelabor rupture of membranes at 27 weeks: what PPROM means, why the admission protects against infection, cord prolapse and abruption, and what each of the three medicines is for. Explains the seven-day antibiotic course and why amoxicillin-clavulanate is deliberately avoided, the two-dose steroid course, magnesium sulfate neuroprotection, why internal examinations are avoided, the daily monitoring rhythm, why the baby's position changes the delivery route, and the plan to deliver at 34 weeks if all stays stable. Includes the warning signs to report immediately, ten common questions answered, key takeaways, and a printable question list for rounds, based on ACOG Practice Bulletin 217, SMFM Consult Series #71 and NICE NG25.</p>
-        <div>
-          <span class="tag new-badge">Recently Added</span>
-          <span class="tag new-tag">✦ Featured</span>
-          <span class="tag">PPROM</span>
-          <span class="tag">Preterm Rupture of Membranes</span>
-          <span class="tag">Inpatient Expectant Management</span>
-          <span class="tag">Patient Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair" style="border: 2px solid var(--accent);">
+          <h2>Your Water Broke Early: PPROM at 27 Weeks - Patient Education</h2>
+          <p>A bedside guide for a patient admitted with preterm prelabor rupture of membranes at 27 weeks: what PPROM means, why the admission protects against infection, cord prolapse and abruption, and what each of the three medicines is for. Explains the seven-day antibiotic course and why amoxicillin-clavulanate is deliberately avoided, the two-dose steroid course, magnesium sulfate neuroprotection, why internal examinations are avoided, the daily monitoring rhythm, why the baby's position changes the delivery route, and the plan to deliver at 34 weeks if all stays stable. Includes the warning signs to report immediately, ten common questions answered, key takeaways, and a printable question list for rounds, based on ACOG Practice Bulletin 217, SMFM Consult Series #71 and NICE NG25.</p>
+          <div>
+                  <span class="tag new-badge">Recently Added</span>
+                  <span class="tag new-tag">✦ Featured</span>
+                  <span class="tag">PPROM</span>
+                  <span class="tag">Preterm Rupture of Membranes</span>
+                  <span class="tag">Inpatient Expectant Management</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/pprom-patient-guide/index.html" title="Your Water Broke Early: PPROM at 27 Weeks - Patient Education" aria-label="Patient guide — Your Water Broke Early: PPROM at 27 Weeks - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/pprom-doctors/index.html" title="PPROM - Clinical Management for Providers" aria-label="Physician guide — PPROM - Clinical Management for Providers">Physician guide</a>
+          </div>
         </div>
-        <a href="decks/pprom-patient-guide/index.html" class="btn">View Presentation</a>
+        <div class="card guide-pair">
+          <h2>PPROM - Clinical Management for Providers</h2>
+          <p>Comprehensive evidence-based clinical approach to preterm premature rupture of membranes, including GA-specific protocols, diagnosis, antibiotics, corticosteroids, and delivery timing. Now available in interactive Reveal.js format with progressive content reveal and color-coded evidence levels.</p>
+          <div>
+                  <span class="tag">PPROM</span>
+                  <span class="tag">Preterm</span>
+                  <span class="tag">Clinical Management</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/pprom-doctors/index.html" title="PPROM - Clinical Management for Providers" aria-label="Physician guide — PPROM - Clinical Management for Providers">Physician guide</a>
+            <a class="btn companion" href="decks/pprom-patient-guide/index.html" title="Your Water Broke Early: PPROM at 27 Weeks - Patient Education" aria-label="Patient guide — Your Water Broke Early: PPROM at 27 Weeks - Patient Education">Patient guide</a>
+            <a href="decks/pprom-doctors/pprom-doctors.html" class="btn">View Classic</a>
+          </div>
+        </div>
       </div>
-
       <div class="card" style="border: 2px solid var(--accent);">
         <h2>Thick Heart Muscle in Your Baby: Fetal Hypertrophic Cardiomyopathy - Patient Education</h2>
         <p>A plain-language parent guide to fetal hypertrophic cardiomyopathy with a pericardial effusion, placentomegaly and borderline polyhydramnios: what each ultrasound finding means, why the four findings are one story, how the fetal cardiovascular profile score works, and the MCA Doppler check for the one cause that can be treated before birth. Walks through the maternal laboratory panel, amniocentesis with microarray, RASopathy and exome testing, what fetal therapy can and cannot do, the surveillance schedule, and delivery planning at a center with level IV NICU and pediatric cardiac surgery. Includes common questions and a printable question list for the MFM visit, based on SMFM Consult Series #75 and ISUOG guidance.</p>
@@ -832,20 +1116,26 @@
         <a href="decks/placenta-previa-sonographer-diagnosis/quiz.html" class="btn btn-quiz">Take 5-Question Quiz</a>
       </div>
 
-      <div class="card" style="border: 2px solid var(--accent);">
-        <h2>Checking Blood Sugar During Pregnancy: Finger Sticks and CGM - Patient Education</h2>
-        <p>A balanced guide to finger-stick testing and continuous glucose monitoring in gestational diabetes, with matching device illustrations, safety guidance, questions for the care team, and a printable monitoring plan.</p>
-        <div><span class="tag">Recently Added</span> <span class="tag">✦ Featured</span> <span class="tag">Gestational Diabetes</span> <span class="tag">CGM</span> <span class="tag">Blood Glucose Monitoring</span> <span class="tag">Patient Education</span> </div>
-        <a href="decks/cgm-gdm-patient-guide/index.html" class="btn">View Presentation</a>
+      <div class="guide-set">
+        <div class="card guide-pair" style="border: 2px solid var(--accent);">
+          <h2>Checking Blood Sugar During Pregnancy: Finger Sticks and CGM - Patient Education</h2>
+          <p>A balanced guide to finger-stick testing and continuous glucose monitoring in gestational diabetes, with matching device illustrations, safety guidance, questions for the care team, and a printable monitoring plan.</p>
+          <div><span class="tag">Recently Added</span> <span class="tag">✦ Featured</span> <span class="tag">Gestational Diabetes</span> <span class="tag">CGM</span> <span class="tag">Blood Glucose Monitoring</span> <span class="tag">Patient Education</span> </div>
+          <div class="button-group">
+            <a class="btn" href="decks/cgm-gdm-patient-guide/index.html" title="Checking Blood Sugar During Pregnancy: Finger Sticks and CGM - Patient Education" aria-label="Patient guide — Checking Blood Sugar During Pregnancy: Finger Sticks and CGM - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/cgm-gdm-evidence-review/index.html" title="CGM in Gestational Diabetes: An Emerging Paradigm Shift - Clinician Evidence Review" aria-label="Physician guide — CGM in Gestational Diabetes: An Emerging Paradigm Shift - Clinician Evidence Review">Physician guide</a>
+          </div>
+        </div>
+        <div class="card guide-pair" style="border: 2px solid var(--accent);">
+          <h2>CGM in Gestational Diabetes: An Emerging Paradigm Shift - Clinician Evidence Review</h2>
+          <p>A critical review of GRACE, DipGluMo, Steady Sugar, and Valent, distinguishing primary outcomes, sensor accuracy, population-specific targets, and unresolved GDM treatment questions. Includes a printable evidence brief.</p>
+          <div><span class="tag">Recently Added</span> <span class="tag">✦ Featured</span> <span class="tag">Gestational Diabetes</span> <span class="tag">CGM</span> <span class="tag">SMBG</span> <span class="tag">Randomized Trials</span> <span class="tag">Provider Education</span> </div>
+          <div class="button-group">
+            <a class="btn" href="decks/cgm-gdm-evidence-review/index.html" title="CGM in Gestational Diabetes: An Emerging Paradigm Shift - Clinician Evidence Review" aria-label="Physician guide — CGM in Gestational Diabetes: An Emerging Paradigm Shift - Clinician Evidence Review">Physician guide</a>
+            <a class="btn companion" href="decks/cgm-gdm-patient-guide/index.html" title="Checking Blood Sugar During Pregnancy: Finger Sticks and CGM - Patient Education" aria-label="Patient guide — Checking Blood Sugar During Pregnancy: Finger Sticks and CGM - Patient Education">Patient guide</a>
+          </div>
+        </div>
       </div>
-
-      <div class="card" style="border: 2px solid var(--accent);">
-        <h2>CGM in Gestational Diabetes: An Emerging Paradigm Shift - Clinician Evidence Review</h2>
-        <p>A critical review of GRACE, DipGluMo, Steady Sugar, and Valent, distinguishing primary outcomes, sensor accuracy, population-specific targets, and unresolved GDM treatment questions. Includes a printable evidence brief.</p>
-        <div><span class="tag">Recently Added</span> <span class="tag">✦ Featured</span> <span class="tag">Gestational Diabetes</span> <span class="tag">CGM</span> <span class="tag">SMBG</span> <span class="tag">Randomized Trials</span> <span class="tag">Provider Education</span> </div>
-        <a href="decks/cgm-gdm-evidence-review/index.html" class="btn">View Presentation</a>
-      </div>
-
       <div class="card" style="border: 2px solid var(--accent); background: linear-gradient(180deg, rgba(53,208,255,.08), rgba(53,208,255,.02));">
         <h2>Prenatal Diagnosis of Gastroschisis - Patient Education</h2>
         <p>A reassuring patient guide to prenatal gastroschisis diagnosis, differentiation from omphalocele, ultrasound surveillance, delivery planning, NICU stabilization, surgical closure, feeding, and recovery.</p>
@@ -1014,7 +1304,6 @@
         </div>
         <a href="decks/ventriculomegaly-hydrocephalus-patient/index.html" class="btn">View Presentation</a>
       </div>
-      <div class="card"><h2>Tetralogy of Fallot: Understanding Your Baby’s Heart - Patient Education</h2><p>A 16-slide guide for families after a prenatal TOF diagnosis: heart anatomy, fetal echo, genetic testing choices, birth planning, surgery, lifelong care, and questions for the MFM team.</p><div><span class="tag">Tetralogy of Fallot</span><span class="tag">Congenital Heart Disease</span><span class="tag">Prenatal Genetics</span><span class="tag">Patient Education</span></div><div class="button-group"><a href="decks/avsd-tof-physiology-patient/index.html" class="btn">View Presentation</a></div></div>
       <div class="card" style="border: 2px solid var(--accent); background: linear-gradient(180deg, rgba(53,208,255,.08), rgba(53,208,255,.02));">
         <h2>Fetal Scalp Edema: Early Warning for Hydrops Fetalis</h2>
         <p>A practical sonographer and physician guide to image acquisition, perpendicular caliper placement, diagnostic mimics, the four-compartment hydrops survey, MCA Doppler, structured reporting, and the current SMFM evaluation pathway.</p>
@@ -1052,18 +1341,6 @@
           <span class="tag">Provider Education</span>
         </div>
         <a href="decks/suspected-robin-sequence-34-weeks/index.html" class="btn">View Presentation</a>
-      </div>
-      <div class="card">
-        <h2>Possible 47,XXY on NIPT - Provider Education</h2>
-        <p>Clinical MFM slide deck: management after NIPT suggests possible 47,XXY, covering diagnostic options, counseling, and key clinical considerations.</p>
-        <div>
-          <span class="tag">NIPT</span>
-          <span class="tag">47,XXY</span>
-          <span class="tag">Klinefelter Syndrome</span>
-          <span class="tag">Prenatal Genetics</span>
-          <span class="tag">Provider Education</span>
-        </div>
-        <a href="decks/nipt-possible-xxy-management/index.html" class="btn">View Presentation</a>
       </div>
       <div class="card has-pdf">
         <h2>Prenatal Atypical Genitalia - Provider Education</h2>
@@ -1158,18 +1435,6 @@
         <a href="decks/fetal-ventricular-septal-defect/index.html" class="btn">View Presentation</a>
       </div>
       <div class="card">
-        <h2>Iron Deficiency Anemia in Pregnancy - Provider Education</h2>
-        <p>Clinician-focused guide on iron deficiency anemia in pregnancy. Covers trimester-specific diagnostic thresholds, iron studies workup, maternal-fetal implications, and evidence-based treatment guidelines for oral, intravenous iron, and blood transfusion.</p>
-        <div>
-          <span class="tag">Iron Deficiency</span>
-          <span class="tag">Anemia</span>
-          <span class="tag">Iron Studies</span>
-          <span class="tag">Intravenous Iron</span>
-          <span class="tag">Provider Education</span>
-        </div>
-        <a href="decks/iron-deficiency-anemia/index.html" class="btn">View Presentation</a>
-      </div>
-      <div class="card">
         <h2>Chlamydia &amp; Gonorrhea in Pregnancy - Patient Education</h2>
         <p>A patient-oriented educational guide on chlamydia and gonorrhea during pregnancy, covering risks, screening, treatment, and protection of maternal and neonatal health.</p>
         <div>
@@ -1180,18 +1445,37 @@
         </div>
         <a href="decks/chlamydia-gonorrhea-pregnancy/index.html" class="btn">View Presentation</a>
       </div>
-      <div class="card">
-        <h2>Placenta Accreta Spectrum — Emory Healthcare Protocol 2026</h2>
-        <p>35-slide provider education deck based on the Emory Healthcare 2026 Invasive Placental Disease Protocol. Covers PAS classification, risk stratification, antenatal diagnosis, multidisciplinary team assembly, planned cesarean hysterectomy at 34–35+6 weeks, goal-directed hemorrhage management with TXA and transfusion targets, and postoperative ICU care.</p>
-        <div>
-          <span class="tag new-badge">Recently Added</span>
-          <span class="tag">Placenta Accreta Spectrum</span>
-          <span class="tag">Obstetric Hemorrhage</span>
-          <span class="tag">Multidisciplinary Care</span>
-          <span class="tag">Cesarean Hysterectomy</span>
-          <span class="tag">Provider Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Placenta Accreta Spectrum — Emory Healthcare Protocol 2026</h2>
+          <p>35-slide provider education deck based on the Emory Healthcare 2026 Invasive Placental Disease Protocol. Covers PAS classification, risk stratification, antenatal diagnosis, multidisciplinary team assembly, planned cesarean hysterectomy at 34–35+6 weeks, goal-directed hemorrhage management with TXA and transfusion targets, and postoperative ICU care.</p>
+          <div>
+                  <span class="tag new-badge">Recently Added</span>
+                  <span class="tag">Placenta Accreta Spectrum</span>
+                  <span class="tag">Obstetric Hemorrhage</span>
+                  <span class="tag">Multidisciplinary Care</span>
+                  <span class="tag">Cesarean Hysterectomy</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/placenta-accreta-emory-2026/index.html" title="Placenta Accreta Spectrum — Emory Healthcare Protocol 2026" aria-label="Physician guide — Placenta Accreta Spectrum — Emory Healthcare Protocol 2026">Physician guide</a>
+            <a class="btn companion" href="decks/placenta-accreta-spectrum/PAS_Patient_Education.html" title="Placenta Accreta Spectrum - Patient Education" aria-label="Patient guide — Placenta Accreta Spectrum - Patient Education">Patient guide</a>
+          </div>
         </div>
-        <a href="decks/placenta-accreta-emory-2026/index.html" class="btn">View Presentation</a>
+        <div class="card guide-pair">
+          <h2>Placenta Accreta Spectrum - Patient Education</h2>
+          <p>Patient-friendly guide to placenta accreta spectrum disorders, including diagnosis, risks, delivery planning, and what to expect during pregnancy and birth.</p>
+          <div>
+                  <span class="tag">Placenta Accreta</span>
+                  <span class="tag">Patient Education</span>
+                  <span class="tag">High-Risk</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/placenta-accreta-spectrum/PAS_Patient_Education.html" title="Placenta Accreta Spectrum - Patient Education" aria-label="Patient guide — Placenta Accreta Spectrum - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/placenta-accreta-emory-2026/index.html" title="Placenta Accreta Spectrum — Emory Healthcare Protocol 2026" aria-label="Physician guide — Placenta Accreta Spectrum — Emory Healthcare Protocol 2026">Physician guide</a>
+            <a class="btn earlier-edition" href="decks/placenta-accreta-spectrum/index.html">Earlier patient guide</a>
+          </div>
+        </div>
       </div>
       <div class="card">
         <h2>Trisomy 18 Third-Trimester Counseling Strategy - Provider Education</h2>
@@ -1231,18 +1515,40 @@
         </div>
         <a href="decks/fgr-intern-orientation/index.html" class="btn">View Presentation</a>
       </div>
-      <div class="card">
-        <h2>Severe Fetal Growth Restriction in the Second Trimester — Provider Education</h2>
-        <p>Clinician education slide deck covering severe early-onset FGR diagnosed between 18 and 21 weeks gestation. Details chromosomal, structural, infectious, and placental etiologies; outlines a comprehensive workup; and presents the escalating Doppler surveillance hierarchy (UA, MCA, DV, cCTG).</p>
-        <div>
-          <span class="tag new-badge">Recently Added</span>
-          <span class="tag">Fetal Growth Restriction</span>
-          <span class="tag">Second Trimester</span>
-          <span class="tag">Doppler</span>
-          <span class="tag">Early-Onset FGR</span>
-          <span class="tag">Provider Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Severe Fetal Growth Restriction in the Second Trimester — Provider Education</h2>
+          <p>Clinician education slide deck covering severe early-onset FGR diagnosed between 18 and 21 weeks gestation. Details chromosomal, structural, infectious, and placental etiologies; outlines a comprehensive workup; and presents the escalating Doppler surveillance hierarchy (UA, MCA, DV, cCTG).</p>
+          <div>
+                  <span class="tag new-badge">Recently Added</span>
+                  <span class="tag">Fetal Growth Restriction</span>
+                  <span class="tag">Second Trimester</span>
+                  <span class="tag">Doppler</span>
+                  <span class="tag">Early-Onset FGR</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/fgr-second-trimester/index.html" title="Severe Fetal Growth Restriction in the Second Trimester — Provider Education" aria-label="Physician guide — Severe Fetal Growth Restriction in the Second Trimester — Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/fetal-growth-restriction-patients/index.html" title="Understanding Fetal Growth Restriction - Patient Education" aria-label="Patient guide — Understanding Fetal Growth Restriction - Patient Education">Patient guide</a>
+          </div>
         </div>
-        <a href="decks/fgr-second-trimester/index.html" class="btn">View Presentation</a>
+        <div class="card guide-pair">
+          <h2>Understanding Fetal Growth Restriction - Patient Education</h2>
+          <p>Comprehensive patient guide to fetal growth restriction: initial workup including amniocentesis, TORCH infection panel, autoimmune testing, Doppler surveillance, and delivery timing per ACOG and SMFM guidelines.</p>
+          <div>
+                  <span class="tag">Fetal Growth Restriction</span>
+                  <span class="tag">IUGR</span>
+                  <span class="tag">Amniocentesis</span>
+                  <span class="tag">TORCH Infections</span>
+                  <span class="tag">Antiphospholipid Syndrome</span>
+                  <span class="tag">Doppler Studies</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/fetal-growth-restriction-patients/index.html" title="Understanding Fetal Growth Restriction - Patient Education" aria-label="Patient guide — Understanding Fetal Growth Restriction - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/fgr-second-trimester/index.html" title="Severe Fetal Growth Restriction in the Second Trimester — Provider Education" aria-label="Physician guide — Severe Fetal Growth Restriction in the Second Trimester — Provider Education">Physician guide</a>
+          </div>
+        </div>
       </div>
       <div class="card">
         <h2>Fetal Circulation: A Sonographer's Blueprint - Sonographer Education</h2>
@@ -1444,17 +1750,39 @@
         </div>
         <a href="decks/marginal-cord-insertion/index.html" class="btn">View Presentation</a>
       </div>
-      <div class="card">
-        <h2>Timing of Delivery in Gestational Diabetes - Provider Education</h2>
-        <p>A decision-focused guide to delivery timing in gestational diabetes, separating ACOG recommendations, NICE guidance, and observational evidence across diet-controlled, medication-managed, and poorly controlled disease.</p>
-        <div>
-          <span class="tag">Gestational Diabetes</span>
-          <span class="tag">Delivery Timing</span>
-          <span class="tag">ACOG</span>
-          <span class="tag">NICE</span>
-          <span class="tag">Provider Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Timing of Delivery in Gestational Diabetes - Provider Education</h2>
+          <p>A decision-focused guide to delivery timing in gestational diabetes, separating ACOG recommendations, NICE guidance, and observational evidence across diet-controlled, medication-managed, and poorly controlled disease.</p>
+          <div>
+                  <span class="tag">Gestational Diabetes</span>
+                  <span class="tag">Delivery Timing</span>
+                  <span class="tag">ACOG</span>
+                  <span class="tag">NICE</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/gdm-timing-of-delivery/index.html" title="Timing of Delivery in Gestational Diabetes - Provider Education" aria-label="Physician guide — Timing of Delivery in Gestational Diabetes - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/basic-gdm/index.html" title="Gestational Diabetes: Your Plan for Pregnancy and Beyond" aria-label="Patient guide — Gestational Diabetes: Your Plan for Pregnancy and Beyond">Patient guide</a>
+          </div>
         </div>
-        <a href="decks/gdm-timing-of-delivery/index.html" class="btn">View Presentation</a>
+        <div class="card has-video has-infographic guide-pair">
+          <h2>Gestational Diabetes: Your Plan for Pregnancy and Beyond</h2>
+          <p>A practical 32-slide patient guide to GDM: diagnosis, glucose goals, nutrition, medication, pregnancy monitoring, delivery, and postpartum follow-up. Updated with ADA 2026 guidance and ACOG/SMFM recommendations.</p>
+          <div>
+                  <span class="video-badge">Earlier Video</span>
+                  <span class="infographic-badge">Earlier Infographic</span>
+                  <span class="tag">Gestational Diabetes</span>
+                  <span class="tag">Blood Sugar Management</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/basic-gdm/index.html" title="Gestational Diabetes: Your Plan for Pregnancy and Beyond" aria-label="Patient guide — Gestational Diabetes: Your Plan for Pregnancy and Beyond">Patient guide</a>
+            <a class="btn companion" href="decks/gdm-timing-of-delivery/index.html" title="Timing of Delivery in Gestational Diabetes - Provider Education" aria-label="Physician guide — Timing of Delivery in Gestational Diabetes - Provider Education">Physician guide</a>
+            <a href="decks/basic-gdm/gdm-guide.png" target="_blank" class="btn btn-infographic">Earlier Infographic</a>
+            <a href="https://share.descript.com/view/unh4hYOFa9a" target="_blank" class="btn btn-video">Earlier Video</a>
+          </div>
+        </div>
       </div>
       <div class="card">
         <h2>Lupus (SLE) &amp; Pregnancy - Patient Education</h2>
@@ -1480,67 +1808,100 @@
         </div>
         <a href="decks/nipt-turner-syndrome/index.html" class="btn">View Presentation</a>
       </div>
-      <div class="card">
-        <h2>NIPT No-Call Results — Patient Counseling</h2>
-        <p>Patient counseling deck for an inconclusive NIPT result: what a "no-call" means, why it occurs (low fetal fraction, high BMI, early gestational age), the modestly elevated chromosomal risk, and a personalized decision framework covering repeat NIPT versus diagnostic testing (CVS or amniocentesis) with ultrasound correlation.</p>
-        <div>
-          <span class="tag">NIPT</span>
-          <span class="tag">Prenatal Genetics</span>
-          <span class="tag">Patient Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>NIPT No-Call Results — Patient Counseling</h2>
+          <p>Patient counseling deck for an inconclusive NIPT result: what a "no-call" means, why it occurs (low fetal fraction, high BMI, early gestational age), the modestly elevated chromosomal risk, and a personalized decision framework covering repeat NIPT versus diagnostic testing (CVS or amniocentesis) with ultrasound correlation.</p>
+          <div>
+                  <span class="tag">NIPT</span>
+                  <span class="tag">Prenatal Genetics</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/nipt-no-call-results/index.html" title="NIPT No-Call Results — Patient Counseling" aria-label="Patient guide — NIPT No-Call Results — Patient Counseling">Patient guide</a>
+            <a class="btn companion" href="decks/nipt-no-call-labcorp/index.html" title="When NIPT Goes Silent — Labcorp Clinical Review" aria-label="Physician guide — When NIPT Goes Silent — Labcorp Clinical Review">Physician guide</a>
+          </div>
         </div>
-        <a href="decks/nipt-no-call-results/index.html" class="btn">View Presentation</a>
+        <div class="card guide-pair">
+          <h2>When NIPT Goes Silent — Labcorp Clinical Review</h2>
+          <p>Clinician-facing review of no-call NIPT results for the Labcorp educational program: low fetal fraction, atypical and mosaic results, platform differences, sgNIPT false negatives, and the clinical and patient-level consequences of delayed or indeterminate cfDNA screening.</p>
+          <div>
+                  <span class="tag">NIPT</span>
+                  <span class="tag">Prenatal Genetics</span>
+                  <span class="tag">Failed NIPT</span>
+                  <span class="tag">Provider Education</span>
+                  <span class="tag">Labcorp</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/nipt-no-call-labcorp/index.html" title="When NIPT Goes Silent — Labcorp Clinical Review" aria-label="Physician guide — When NIPT Goes Silent — Labcorp Clinical Review">Physician guide</a>
+            <a class="btn companion" href="decks/nipt-no-call-results/index.html" title="NIPT No-Call Results — Patient Counseling" aria-label="Patient guide — NIPT No-Call Results — Patient Counseling">Patient guide</a>
+            <a href="decks/nipt-no-call-labcorp/NIPT_Physician_Handout.pdf" class="btn btn-pdf">Physician PDF</a>
+            <a href="decks/nipt-no-call-labcorp/NIPT_Patient_Handout.pdf" class="btn btn-pdf">Patient PDF</a>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h2>When NIPT Goes Silent — Labcorp Clinical Review</h2>
-        <p>Clinician-facing review of no-call NIPT results for the Labcorp educational program: low fetal fraction, atypical and mosaic results, platform differences, sgNIPT false negatives, and the clinical and patient-level consequences of delayed or indeterminate cfDNA screening.</p>
-        <div>
-          <span class="tag">NIPT</span>
-          <span class="tag">Prenatal Genetics</span>
-          <span class="tag">Failed NIPT</span>
-          <span class="tag">Provider Education</span>
-          <span class="tag">Labcorp</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Potter Syndrome vs Potter Sequence - Provider Education</h2>
+          <p>Featured physician-facing deck for doctors on Potter syndrome versus Potter sequence, including the pathophysiology of prolonged oligohydramnios, bilateral renal agenesis, classic sonographic findings, differential diagnosis, prognosis, delivery considerations, and counseling points for obstetric and MFM practice.</p>
+          <div>
+                  <span class="tag" style="background: rgba(255,77,109,.15); border-color: rgba(255,77,109,.4); color: #ff8aa0;">For Doctors</span>
+                  <span class="tag">Potter Syndrome</span>
+                  <span class="tag">Potter Sequence</span>
+                  <span class="tag">Bilateral Renal Agenesis</span>
+                  <span class="tag">Prenatal Ultrasound</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/potter-syndrome-vs-potter-sequence/index.html" title="Potter Syndrome vs Potter Sequence - Provider Education" aria-label="Physician guide — Potter Syndrome vs Potter Sequence - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/bilateral-renal-agenesis/index.html" title="Bilateral Renal Agenesis - Patient Education" aria-label="Patient guide — Bilateral Renal Agenesis - Patient Education">Patient guide</a>
+          </div>
         </div>
-        <div class="button-group">
-          <a href="decks/nipt-no-call-labcorp/index.html" class="btn">View Presentation</a>
-          <a href="decks/nipt-no-call-labcorp/NIPT_Physician_Handout.pdf" class="btn btn-pdf">Physician PDF</a>
-          <a href="decks/nipt-no-call-labcorp/NIPT_Patient_Handout.pdf" class="btn btn-pdf">Patient PDF</a>
+        <div class="card guide-pair">
+          <h2>Bilateral Renal Agenesis - Patient Education</h2>
+          <p>Compassionate patient counseling on bilateral renal agenesis (absence of both kidneys), including diagnosis, prognosis, pregnancy management options, and support resources for decision-making during this difficult time.</p>
+          <div>
+                  <span class="tag">Bilateral Renal Agenesis</span>
+                  <span class="tag">Fetal Kidneys</span>
+                  <span class="tag">Patient Counseling</span>
+                  <span class="tag">Lethal Anomaly</span><span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/bilateral-renal-agenesis/index.html" title="Bilateral Renal Agenesis - Patient Education" aria-label="Patient guide — Bilateral Renal Agenesis - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/potter-syndrome-vs-potter-sequence/index.html" title="Potter Syndrome vs Potter Sequence - Provider Education" aria-label="Physician guide — Potter Syndrome vs Potter Sequence - Provider Education">Physician guide</a>
+          </div>
         </div>
       </div>
-      <div class="card">
-        <h2>Potter Syndrome vs Potter Sequence - Provider Education</h2>
-        <p>Featured physician-facing deck for doctors on Potter syndrome versus Potter sequence, including the pathophysiology of prolonged oligohydramnios, bilateral renal agenesis, classic sonographic findings, differential diagnosis, prognosis, delivery considerations, and counseling points for obstetric and MFM practice.</p>
-        <div>
-          <span class="tag" style="background: rgba(255,77,109,.15); border-color: rgba(255,77,109,.4); color: #ff8aa0;">For Doctors</span>
-          <span class="tag">Potter Syndrome</span>
-          <span class="tag">Potter Sequence</span>
-          <span class="tag">Bilateral Renal Agenesis</span>
-          <span class="tag">Prenatal Ultrasound</span>
-          <span class="tag">Provider Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Sickle Cell SS Disease in Pregnancy &#x2014; First-Visit Workup</h2>
+          <p>Structured first-visit evaluation framework for HbSS disease in pregnancy: hematology baselines, transfusion safety workup (extended red cell phenotyping, alloantibody screen), renal and hepatic assessment, preeclampsia risk and aspirin prophylaxis, iron and vitamin D status, and infectious disease testing. Emphasizes preventing alloimmunization before complications arise.</p>
+          <div>
+                  <span class="tag">Sickle Cell Disease</span>
+                  <span class="tag">Hematology</span>
+                  <span class="tag">High-Risk Pregnancy</span>
+                  <span class="tag">Transfusion Safety</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/sickle-cell-pregnancy/index.html" title="Sickle Cell SS Disease in Pregnancy — First-Visit Workup" aria-label="Physician guide — Sickle Cell SS Disease in Pregnancy — First-Visit Workup">Physician guide</a>
+            <a class="btn companion" href="decks/sickle-cell-pregnancy/patient_handout.html" title="Sickle Cell Disease in Pregnancy — Patient Handout" aria-label="Patient guide — Sickle Cell Disease in Pregnancy — Patient Handout">Patient guide</a>
+          </div>
         </div>
-        <a href="decks/potter-syndrome-vs-potter-sequence/index.html" class="btn">View Presentation</a>
-      </div>
-      <div class="card">
-        <h2>Sickle Cell SS Disease in Pregnancy &#x2014; First-Visit Workup</h2>
-        <p>Structured first-visit evaluation framework for HbSS disease in pregnancy: hematology baselines, transfusion safety workup (extended red cell phenotyping, alloantibody screen), renal and hepatic assessment, preeclampsia risk and aspirin prophylaxis, iron and vitamin D status, and infectious disease testing. Emphasizes preventing alloimmunization before complications arise.</p>
-        <div>
-          <span class="tag">Sickle Cell Disease</span>
-          <span class="tag">Hematology</span>
-          <span class="tag">High-Risk Pregnancy</span>
-          <span class="tag">Transfusion Safety</span>
-          <span class="tag">Provider Education</span>
+        <div class="card guide-pair">
+          <h2>Sickle Cell Disease in Pregnancy &#x2014; Patient Handout</h2>
+          <p>Patient-friendly guide for pregnant women with HbSS sickle cell disease: what SCD means in pregnancy, why first-visit bloodwork matters, care team roles, hydroxyurea safety, baby aspirin at 12 weeks, genetic counseling, warning signs, and a first-visit checklist. Written at an accessible reading level.</p>
+          <div>
+                  <span class="tag">Sickle Cell Disease</span>
+                  <span class="tag">Hematology</span>
+                  <span class="tag">High-Risk Pregnancy</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/sickle-cell-pregnancy/patient_handout.html" title="Sickle Cell Disease in Pregnancy — Patient Handout" aria-label="Patient guide — Sickle Cell Disease in Pregnancy — Patient Handout">Patient guide</a>
+            <a class="btn companion" href="decks/sickle-cell-pregnancy/index.html" title="Sickle Cell SS Disease in Pregnancy — First-Visit Workup" aria-label="Physician guide — Sickle Cell SS Disease in Pregnancy — First-Visit Workup">Physician guide</a>
+          </div>
         </div>
-        <a href="decks/sickle-cell-pregnancy/index.html" class="btn">View Presentation</a>
-      </div>
-      <div class="card">
-        <h2>Sickle Cell Disease in Pregnancy &#x2014; Patient Handout</h2>
-        <p>Patient-friendly guide for pregnant women with HbSS sickle cell disease: what SCD means in pregnancy, why first-visit bloodwork matters, care team roles, hydroxyurea safety, baby aspirin at 12 weeks, genetic counseling, warning signs, and a first-visit checklist. Written at an accessible reading level.</p>
-        <div>
-          <span class="tag">Sickle Cell Disease</span>
-          <span class="tag">Hematology</span>
-          <span class="tag">High-Risk Pregnancy</span>
-          <span class="tag">Patient Education</span>
-        </div>
-        <a href="decks/sickle-cell-pregnancy/patient_handout.html" class="btn">View Presentation</a>
       </div>
       <div class="card">
         <h2>Cleft Lip &amp; Cleft Palate - Patient Education</h2>
@@ -1589,17 +1950,6 @@
           <span class="tag">Patient Education</span>
         </div>
         <a href="decks/trisomy13-counseling/index.html" class="btn">View Presentation</a>
-      </div>
-      <div class="card">
-        <h2>Opioid Use Disorder &amp; NOWS in Pregnancy - Provider Education</h2>
-        <p>Evidence-based clinical guide to opioid use disorder (OUD) and neonatal opioid withdrawal syndrome (NOWS) in pregnancy: placental transfer, NOWS symptoms, obstetric complications, analgesic hierarchy, and postpartum surveillance. Based on ACOG, SMFM, and SAMHSA guidelines.</p>
-        <div>
-          <span class="tag">Opioid Use Disorder</span>
-          <span class="tag">NOWS</span>
-          <span class="tag">Substance Use in Pregnancy</span>
-          <span class="tag">Provider Education</span>
-        </div>
-        <a href="decks/opioid-use-disorder-nows/index.html" class="btn">View Presentation</a>
       </div>
       <div class="card">
         <h2>Suspected Large Baby at 38 Weeks - Induction Counseling</h2>
@@ -1700,28 +2050,36 @@
         </div>
         <a href="decks/er-vs-sl-buprenorphine-pregnancy/index.html" class="btn">View Presentation</a>
       </div>
-      <div class="card">
-        <h2>Antenatal Corticosteroids at 21–23 Weeks - Provider Education</h2>
-        <p>Evidence-based clinical review of ACS use at periviable gestational ages: survival rates, biologic plausibility, key studies (Ehret 2018, Rossi 2021, Travers 2022, Chawla 2022), ACOG/SMFM 2021 GRADE recommendations, and shared decision-making framework. Based on Battarbee AN, Obstet Gynecol 2024.</p>
-        <div>
-          <span class="tag">Antenatal Corticosteroids</span>
-          <span class="tag">Periviability</span>
-          <span class="tag">Prematurity</span>
-          <span class="tag">Neonatology</span>
-          <span class="tag">Provider Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Antenatal Corticosteroids at 21–23 Weeks - Provider Education</h2>
+          <p>Evidence-based clinical review of ACS use at periviable gestational ages: survival rates, biologic plausibility, key studies (Ehret 2018, Rossi 2021, Travers 2022, Chawla 2022), ACOG/SMFM 2021 GRADE recommendations, and shared decision-making framework. Based on Battarbee AN, Obstet Gynecol 2024.</p>
+          <div>
+                  <span class="tag">Antenatal Corticosteroids</span>
+                  <span class="tag">Periviability</span>
+                  <span class="tag">Prematurity</span>
+                  <span class="tag">Neonatology</span>
+                  <span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/acs-periviability/index.html" title="Antenatal Corticosteroids at 21–23 Weeks - Provider Education" aria-label="Physician guide — Antenatal Corticosteroids at 21–23 Weeks - Provider Education">Physician guide</a>
+            <a class="btn companion" href="decks/periviable-birth/index.html" title="Periviable Birth - Patient Education" aria-label="Patient guide — Periviable Birth - Patient Education">Patient guide</a>
+          </div>
         </div>
-        <a href="decks/acs-periviability/index.html" class="btn">View Presentation</a>
-      </div>
-      <div class="card">
-        <h2>Periviable Birth - Patient Education</h2>
-        <p>Patient education on periviable birth (20–25+6 weeks): survival rates by gestational week, landmark 2025 University of Iowa 21-week data, factors that improve outcomes, the NICU journey, shared decision-making, and the evolving frontier of viability. Based on ACOG/SMFM guidelines.</p>
-        <div>
-          <span class="tag">Periviability</span>
-          <span class="tag">Limits of Viability</span>
-          <span class="tag">Prematurity</span>
-          <span class="tag">Patient Education</span>
+        <div class="card guide-pair">
+          <h2>Periviable Birth - Patient Education</h2>
+          <p>Patient education on periviable birth (20–25+6 weeks): survival rates by gestational week, landmark 2025 University of Iowa 21-week data, factors that improve outcomes, the NICU journey, shared decision-making, and the evolving frontier of viability. Based on ACOG/SMFM guidelines.</p>
+          <div>
+                  <span class="tag">Periviability</span>
+                  <span class="tag">Limits of Viability</span>
+                  <span class="tag">Prematurity</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/periviable-birth/index.html" title="Periviable Birth - Patient Education" aria-label="Patient guide — Periviable Birth - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/acs-periviability/index.html" title="Antenatal Corticosteroids at 21–23 Weeks - Provider Education" aria-label="Physician guide — Antenatal Corticosteroids at 21–23 Weeks - Provider Education">Physician guide</a>
+          </div>
         </div>
-        <a href="decks/periviable-birth/index.html" class="btn">View Presentation</a>
       </div>
       <div class="card">
         <h2>Umbilical Vein Varix &amp; Persistent Right Umbilical Vein - Patient Education</h2>
@@ -1745,16 +2103,36 @@
         </div>
         <a href="decks/ms-preconception-counseling/index.html" class="btn">View Presentation</a>
       </div>
-      <div class="card">
-        <h2>Early Fetal Cardiac Imaging - Patient Education</h2>
-        <p>Patient education on early fetal cardiac imaging (13–16 weeks): indications for referral, three key screening views, capabilities and limitations of early imaging versus the standard 18–22 week echo, EIF soft marker counseling, fetal cardiac MRI, and next steps after a finding.</p>
-        <div>
-          <span class="tag">Fetal Echocardiography</span>
-          <span class="tag">Congenital Heart Disease</span>
-          <span class="tag">Fetal Cardiology</span>
-          <span class="tag">Patient Education</span>
+      <div class="guide-set">
+        <div class="card guide-pair">
+          <h2>Early Fetal Cardiac Imaging - Patient Education</h2>
+          <p>Patient education on early fetal cardiac imaging (13–16 weeks): indications for referral, three key screening views, capabilities and limitations of early imaging versus the standard 18–22 week echo, EIF soft marker counseling, fetal cardiac MRI, and next steps after a finding.</p>
+          <div>
+                  <span class="tag">Fetal Echocardiography</span>
+                  <span class="tag">Congenital Heart Disease</span>
+                  <span class="tag">Fetal Cardiology</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/early-fetal-cardiac-imaging/index.html" title="Early Fetal Cardiac Imaging - Patient Education" aria-label="Patient guide — Early Fetal Cardiac Imaging - Patient Education">Patient guide</a>
+            <a class="btn companion" href="decks/fetal-echocardiography/fetal-echocardiography.html" title="Fetal Echocardiography - Clinical Overview" aria-label="Physician guide — Fetal Echocardiography - Clinical Overview">Physician guide</a>
+          </div>
         </div>
-        <a href="decks/early-fetal-cardiac-imaging/index.html" class="btn">View Presentation</a>
+        <div class="card has-video guide-pair">
+          <h2>Fetal Echocardiography - Clinical Overview</h2>
+          <p>Comprehensive guide to fetal echocardiography including cardiac anatomy, screening protocols, views, common congenital heart defects, and indications for specialized cardiac imaging.</p>
+          <div>
+                  <span class="video-badge">Video Available</span>
+                  <span class="tag">Fetal Echocardiography</span>
+                  <span class="tag">Cardiac Imaging</span>
+                  <span class="tag">Congenital Heart Disease</span><span class="tag">Provider Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/fetal-echocardiography/fetal-echocardiography.html" title="Fetal Echocardiography - Clinical Overview" aria-label="Physician guide — Fetal Echocardiography - Clinical Overview">Physician guide</a>
+            <a class="btn companion" href="decks/early-fetal-cardiac-imaging/index.html" title="Early Fetal Cardiac Imaging - Patient Education" aria-label="Patient guide — Early Fetal Cardiac Imaging - Patient Education">Patient guide</a>
+            <a href="https://share.descript.com/view/qZ6xu87tjr1" target="_blank" class="btn btn-video">Watch Video</a>
+          </div>
+        </div>
       </div>
       <div class="card">
         <h2>Consanguinity &amp; Pregnancy - Patient Education</h2>
@@ -1818,19 +2196,6 @@
           <span class="tag">8 Slides</span>
         </div>
         <a href="decks/midgut-herniation/midgut_herniation_slides.html" class="btn" style="background: #81c784;">View Presentation (New)</a>
-      </div>
-
-      <div class="card">
-        <h2>Cholestasis of Pregnancy (ICP) - Patient Education</h2>
-        <p>Comprehensive patient guide to intrahepatic cholestasis of pregnancy (ICP), covering what ICP is, why bile acids build up in the third trimester, the hallmark symptom of intense palms-and-soles itching, diagnosis by serum bile acid levels, treatment with ursodeoxycholic acid (UDCA), serial monitoring with NSTs and labs, delivery timing by severity (mild 37–39 wks, moderate 36–39 wks, severe ~36 wks), risks to baby, post-delivery recovery, and recurrence risk in future pregnancies.</p>
-        <div>
-          <span class="tag">Cholestasis</span>
-          <span class="tag">ICP</span>
-          <span class="tag">Liver Disease</span>
-          <span class="tag">Third Trimester</span>
-          <span class="tag">Patient Education</span>
-        </div>
-        <a href="decks/cholestasis-of-pregnancy-icp/cholestasis-pregnancy-patient-education.html" class="btn">View Presentation</a>
       </div>
 
       <div class="card">
@@ -1999,22 +2364,37 @@
         </div>
       </div>
 
-      <div class="card has-infographic">
-        <h2>Chronic Hypertension in Pregnancy - Provider Guide</h2>
-        <p>Comprehensive clinical guide for providers on managing chronic hypertension in pregnancy, including diagnosis, classification, risk assessment, antihypertensive therapy, monitoring protocols, and prevention of superimposed preeclampsia.</p>
-        <div>
-          <span class="infographic-badge">Infographic Available</span>
-          <span class="tag">Chronic Hypertension</span>
-          <span class="tag">Clinical Management</span>
-          <span class="tag">Provider Education</span>
-          <span class="tag">Antihypertensive Therapy</span>
+      <div class="guide-set">
+        <div class="card has-infographic guide-pair">
+          <h2>Chronic Hypertension in Pregnancy - Provider Guide</h2>
+          <p>Comprehensive clinical guide for providers on managing chronic hypertension in pregnancy, including diagnosis, classification, risk assessment, antihypertensive therapy, monitoring protocols, and prevention of superimposed preeclampsia.</p>
+          <div>
+                  <span class="infographic-badge">Infographic Available</span>
+                  <span class="tag">Chronic Hypertension</span>
+                  <span class="tag">Clinical Management</span>
+                  <span class="tag">Provider Education</span>
+                  <span class="tag">Antihypertensive Therapy</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/chronic-hypertension-providers/chronic_hypertension_pregnancy.html" title="Chronic Hypertension in Pregnancy - Provider Guide" aria-label="Physician guide — Chronic Hypertension in Pregnancy - Provider Guide">Physician guide</a>
+            <a class="btn companion" href="decks/chtn-and-morbid-obesity/chtn-and-morbid-obesity.html" title="Chronic Hypertension &amp; Morbid Obesity in Pregnancy" aria-label="Patient guide — Chronic Hypertension &amp; Morbid Obesity in Pregnancy">Patient guide</a>
+            <a href="decks/chronic-hypertension-providers/chtn-provider.png" target="_blank" class="btn btn-infographic">View Infographic</a>
+          </div>
         </div>
-        <div class="button-group">
-          <a href="decks/chronic-hypertension-providers/chronic_hypertension_pregnancy.html" class="btn">View Presentation</a>
-          <a href="decks/chronic-hypertension-providers/chtn-provider.png" target="_blank" class="btn btn-infographic">View Infographic</a>
+        <div class="card guide-pair">
+          <h2>Chronic Hypertension & Morbid Obesity in Pregnancy</h2>
+          <p>Patient care plan for managing pregnancy with chronic hypertension and morbid obesity, including monitoring, medications, lifestyle modifications, and delivery planning.</p>
+          <div>
+                  <span class="tag">Chronic Hypertension</span>
+                  <span class="tag">Morbid Obesity</span>
+                  <span class="tag">Patient Education</span>
+                </div>
+          <div class="button-group">
+            <a class="btn" href="decks/chtn-and-morbid-obesity/chtn-and-morbid-obesity.html" title="Chronic Hypertension &amp; Morbid Obesity in Pregnancy" aria-label="Patient guide — Chronic Hypertension &amp; Morbid Obesity in Pregnancy">Patient guide</a>
+            <a class="btn companion" href="decks/chronic-hypertension-providers/chronic_hypertension_pregnancy.html" title="Chronic Hypertension in Pregnancy - Provider Guide" aria-label="Physician guide — Chronic Hypertension in Pregnancy - Provider Guide">Physician guide</a>
+          </div>
         </div>
       </div>
-
       <div class="card">
         <h2>Hepatitis C During Pregnancy - Patient Education</h2>
         <p>Patient-friendly guide to understanding hepatitis C in pregnancy, including transmission risks, monitoring, treatment considerations, breastfeeding guidance, and what to expect for mother and baby.</p>
@@ -2054,22 +2434,6 @@
         <div class="button-group">
           <a href="decks/late-prenatal-care/index.html" class="btn">View Presentation (Old)</a>
           <a href="decks/late-prenatal-care/late-prenatal-care-new.html" class="btn" style="background: #81c784;">View Presentation (New)</a>
-        </div>
-      </div>
-
-      <div class="card has-infographic">
-        <h2>Fetal Pericardial Effusion - Patient Education</h2>
-        <p>Patient-friendly guide to understanding fetal pericardial effusion, including what it means, causes, monitoring strategies, potential complications, and management approaches during pregnancy.</p>
-        <div>
-          <span class="infographic-badge">Infographic Available</span>
-          <span class="tag">Pericardial Effusion</span>
-          <span class="tag">Fetal Cardiology</span>
-          <span class="tag">Patient Education</span>
-        </div>
-        <div class="button-group">
-          <a href="decks/pericardial-effusion/index.html" class="btn">View Presentation (Old)</a>
-          <a href="decks/pericardial-effusion/fetal_pericardial_effusion_patient_education-new.html" class="btn" style="background: #81c784;">View Presentation (New)</a>
-          <a href="decks/pericardial-effusion/Infographic Creator-effusion2.html" target="_blank" class="btn btn-infographic">View Infographic</a>
         </div>
       </div>
 
@@ -2131,18 +2495,6 @@
           <span class="tag">Patient Education</span>
         </div>
         <a href="decks/pyelectasis-patient-present/pyelectasis_patient_presentation.html" class="btn">View Presentation</a>
-      </div>
-
-      <div class="card">
-        <h2>Bilateral Renal Agenesis - Patient Education</h2>
-        <p>Compassionate patient counseling on bilateral renal agenesis (absence of both kidneys), including diagnosis, prognosis, pregnancy management options, and support resources for decision-making during this difficult time.</p>
-        <div>
-          <span class="tag">Bilateral Renal Agenesis</span>
-          <span class="tag">Fetal Kidneys</span>
-          <span class="tag">Patient Counseling</span>
-          <span class="tag">Lethal Anomaly</span>
-        </div>
-        <a href="decks/bilateral-renal-agenesis/index.html" class="btn">View Presentation</a>
       </div>
 
       <div class="card has-infographic">
@@ -2229,23 +2581,6 @@
         </div>
       </div>
 
-      <div class="card has-video has-infographic">
-        <h2>Gestational Diabetes: Your Plan for Pregnancy and Beyond</h2>
-        <p>A practical 32-slide patient guide to GDM: diagnosis, glucose goals, nutrition, medication, pregnancy monitoring, delivery, and postpartum follow-up. Updated with ADA 2026 guidance and ACOG/SMFM recommendations.</p>
-        <div>
-          <span class="video-badge">Earlier Video</span>
-          <span class="infographic-badge">Earlier Infographic</span>
-          <span class="tag">Gestational Diabetes</span>
-          <span class="tag">Blood Sugar Management</span>
-          <span class="tag">Patient Education</span>
-        </div>
-        <div class="button-group">
-          <a href="decks/basic-gdm/index.html" class="btn">View Presentation</a>
-          <a href="decks/basic-gdm/gdm-guide.png" target="_blank" class="btn btn-infographic">Earlier Infographic</a>
-          <a href="https://share.descript.com/view/unh4hYOFa9a" target="_blank" class="btn btn-video">Earlier Video</a>
-        </div>
-      </div>
-
       <div class="card has-infographic">
         <h2>Placental Chorioangioma</h2>
         <p>Educational presentation on placental chorioangioma tumors, their effects on pregnancy, and monitoring strategies for maternal and fetal well-being.</p>
@@ -2258,23 +2593,6 @@
         <div class="button-group">
           <a href="decks/placental-chorioangioma/placental_chorioangioma_presentation.html" class="btn">View Presentation</a>
           <a href="decks/placental-chorioangioma/Placental_Chorioangioma.png" target="_blank" class="btn btn-infographic">View Infographic</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Understanding Fetal Growth Restriction - Patient Education</h2>
-        <p>Comprehensive patient guide to fetal growth restriction: initial workup including amniocentesis, TORCH infection panel, autoimmune testing, Doppler surveillance, and delivery timing per ACOG and SMFM guidelines.</p>
-        <div>
-          <span class="tag">Fetal Growth Restriction</span>
-          <span class="tag">IUGR</span>
-          <span class="tag">Amniocentesis</span>
-          <span class="tag">TORCH Infections</span>
-          <span class="tag">Antiphospholipid Syndrome</span>
-          <span class="tag">Doppler Studies</span>
-          <span class="tag">Patient Education</span>
-        </div>
-        <div class="button-group">
-          <a href="decks/fetal-growth-restriction-patients/index.html" class="btn">View Presentation</a>
         </div>
       </div>
 
@@ -2391,17 +2709,6 @@
         </div>
       </div>
 
-      <div class="card">
-        <h2>Chronic Hypertension & Morbid Obesity in Pregnancy</h2>
-        <p>Patient care plan for managing pregnancy with chronic hypertension and morbid obesity, including monitoring, medications, lifestyle modifications, and delivery planning.</p>
-        <div>
-          <span class="tag">Chronic Hypertension</span>
-          <span class="tag">Morbid Obesity</span>
-          <span class="tag">Patient Education</span>
-        </div>
-        <a href="decks/chtn-and-morbid-obesity/chtn-and-morbid-obesity.html" class="btn">View Presentation</a>
-      </div>
-
       <div class="card has-video has-infographic">
         <h2>Spinal Muscular Atrophy Carrier Status - Patient Counseling</h2>
         <p>Patient education on SMA carrier status, genetic inheritance patterns, partner testing recommendations, and reproductive options when both partners are carriers.</p>
@@ -2420,21 +2727,6 @@
         </div>
       </div>
 
-
-      <div class="card has-video">
-        <h2>Fetal Echocardiography - Clinical Overview</h2>
-        <p>Comprehensive guide to fetal echocardiography including cardiac anatomy, screening protocols, views, common congenital heart defects, and indications for specialized cardiac imaging.</p>
-        <div>
-          <span class="video-badge">Video Available</span>
-          <span class="tag">Fetal Echocardiography</span>
-          <span class="tag">Cardiac Imaging</span>
-          <span class="tag">Congenital Heart Disease</span>
-        </div>
-        <div class="button-group">
-          <a href="decks/fetal-echocardiography/fetal-echocardiography.html" class="btn">View Presentation</a>
-          <a href="https://share.descript.com/view/qZ6xu87tjr1" target="_blank" class="btn btn-video">Watch Video</a>
-        </div>
-      </div>
 
       <div class="card has-pdf" id="edd-checklist"><h2>Verify the EDD: Gestational Dating for Sonographers and Providers</h2><p>A 25-slide guide to LMP reliability, earliest ultrasound retrieval, exact redating thresholds, ART and twin dating, documentation and provider handoff. Includes a 10-question case-based quiz with explanations, score, review and retake.</p><div><span class="tag">Gestational Age</span><span class="tag">Dating Criteria</span><span class="tag">EDD Documentation</span><span class="tag">Sonographer Education</span><span class="tag">Provider Education</span></div><div class="button-group"><a href="decks/gestational-dating/index.html" class="btn">View Presentation</a><a href="decks/gestational-dating/quiz.html" class="btn btn-quiz">Take the 10-question quiz</a><a href="decks/gestational-dating/resources/edd-verification-checklist.pdf" class="btn btn-pdf" target="_blank" rel="noopener noreferrer" aria-label="Open EDD checklist PDF in a new tab">Open EDD Checklist (1-page PDF, new tab)</a></div></div>
 
@@ -2541,20 +2833,6 @@
       </div>
 
       <div class="card">
-        <h2>Placenta Accreta Spectrum - Patient Education</h2>
-        <p>Patient-friendly guide to placenta accreta spectrum disorders, including diagnosis, risks, delivery planning, and what to expect during pregnancy and birth.</p>
-        <div>
-          <span class="tag">Placenta Accreta</span>
-          <span class="tag">Patient Education</span>
-          <span class="tag">High-Risk</span>
-        </div>
-        <div class="button-group">
-          <a href="decks/placenta-accreta-spectrum/index.html" class="btn">View Presentation (Old)</a>
-          <a href="decks/placenta-accreta-spectrum/PAS_Patient_Education.html" class="btn" style="background: #81c784;">View Presentation (New)</a>
-        </div>
-      </div>
-
-      <div class="card">
         <h2>Previous Myomectomy in Pregnancy - Patient Education</h2>
         <p>Comprehensive patient guide for pregnancy after myomectomy surgery, including monitoring requirements, risks, delivery planning, uterine rupture considerations, and ensuring optimal outcomes for mother and baby after fibroid removal surgery.</p>
         <div>
@@ -2591,28 +2869,6 @@
           <span class="tag">Patient Education</span>
         </div>
         <a href="decks/thyroid-manaagement-pregnancy/index.html" class="btn">View Presentation</a>
-      </div>
-
-      <div class="card">
-        <h2>Obesity & Circumvallate Placenta</h2>
-        <p>Clinical presentation on obesity in pregnancy and circumvallate placenta, including risks, complications, and management strategies.</p>
-        <div>
-          <span class="tag">Obesity</span>
-          <span class="tag">Placental Abnormalities</span>
-          <span class="tag">Risk Assessment</span>
-        </div>
-        <a href="decks/obesity-circumvallate/obesity-circumvallate.html" class="btn">View Presentation</a>
-      </div>
-
-      <div class="card">
-        <h2>MCDA Twin Pregnancy Counseling</h2>
-        <p>Patient counseling for monochorionic-diamniotic (MCDA) twin pregnancies: why ACOG recommends closer monitoring, the every-2-week ultrasound plan from ~16 weeks, screening for TTTS, TAPS, and selective growth restriction, weekly fetal checks from 32 weeks, and SMFM/ISUOG delivery timing windows.</p>
-        <div>
-          <span class="tag">Twin Pregnancy</span>
-          <span class="tag">MCDA</span>
-          <span class="tag">Patient Education</span>
-        </div>
-        <a href="decks/mcda-twins/index.html" class="btn">View Presentation</a>
       </div>
 
       <div class="card">
@@ -2671,18 +2927,6 @@
       </div>
 
       <div class="card">
-        <h2>Preeclampsia - Provider Education</h2>
-        <p>Evidence-based clinical update on preeclampsia: pathophysiology, ACOG 2019 diagnostic criteria, severe features, aspirin prophylaxis (ASPRE trial), surveillance, acute BP management, magnesium sulfate, delivery timing, HELLP syndrome, postpartum management, and long-term cardiovascular risk counseling.</p>
-        <div>
-          <span class="tag">Preeclampsia</span>
-          <span class="tag">Hypertension</span>
-          <span class="tag">HELLP Syndrome</span>
-          <span class="tag">Provider Education</span>
-        </div>
-        <a href="decks/preeclampsia/index.html" class="btn">View Presentation</a>
-      </div>
-
-      <div class="card">
         <h2>High-Risk Pregnancy Care - Patient Education (SGA)</h2>
         <p>Patient-friendly presentation on small for gestational age (SGA) babies, including what it means, monitoring, and care planning.</p>
         <div>
@@ -2727,33 +2971,6 @@
           <span class="tag">Patient Education</span>
         </div>
         <a href="decks/factor-v-leiden/factor_v_leiden_pregnancy_presentation.html" class="btn">View Presentation</a>
-      </div>
-
-      <div class="card">
-        <h2>Preconception Counseling Before Assisted Reproduction - Provider Education</h2>
-        <p>Provider-focused preconception counseling deck for IVF, ICSI, IUI, donor gametes, embryo transfer, and gestational carrier planning. Covers medical optimization, medication review, genetic counseling, multifetal risk reduction, PGT limitations, and pregnancy surveillance after conception.</p>
-        <div>
-          <span class="tag">Preconception Counseling</span>
-          <span class="tag">Assisted Reproduction</span>
-          <span class="tag">IVF</span>
-          <span class="tag">Provider Education</span>
-        </div>
-        <a href="decks/preconception-counseling/preconception_counseling_guide.html" class="btn">View Presentation</a>
-      </div>
-
-      <div class="card">
-        <h2>PPROM - Clinical Management for Providers</h2>
-        <p>Comprehensive evidence-based clinical approach to preterm premature rupture of membranes, including GA-specific protocols, diagnosis, antibiotics, corticosteroids, and delivery timing. Now available in interactive Reveal.js format with progressive content reveal and color-coded evidence levels.</p>
-        <div>
-          <span class="tag">PPROM</span>
-          <span class="tag">Preterm</span>
-          <span class="tag">Clinical Management</span>
-          <span class="tag">Provider Education</span>
-        </div>
-        <div class="button-group">
-          <a href="decks/pprom-doctors/index.html" class="btn">View Presentation (Reveal.js)</a>
-          <a href="decks/pprom-doctors/pprom-doctors.html" class="btn">View Classic</a>
-        </div>
       </div>
 
       <div class="card">
@@ -3267,6 +3484,7 @@
       });
 
       // ── Tag dropdown ──
+      const pairedTag = 'Paired guides';
       function buildTagDropdown(cards) {
         const allTags = new Set();
         cards.forEach(card => {
@@ -3276,6 +3494,7 @@
           });
         });
         tagFilter.innerHTML = '<option value="all">All Tags</option>';
+        if (cards === presCards) tagFilter.add(new Option(pairedTag, pairedTag));
         [...allTags].sort().forEach(tag => {
           const opt = document.createElement('option');
           opt.value = tag; opt.textContent = tag;
@@ -3303,11 +3522,14 @@
         let visible = 0;
 
         currentCards.forEach(card => {
-          const title = (card.querySelector('h2,h3')?.textContent || '').toLowerCase();
-          const desc  = (card.querySelector('p')?.textContent || '').toLowerCase();
-          const cardTags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent.trim());
-          const matchSearch = !term || `${title} ${desc} ${cardTags.join(' ')}`.includes(term);
-          const matchTag    = selectedTag === 'all' || cardTags.includes(selectedTag);
+          const pairedOnly = selectedTag === pairedTag;
+          const pair = card.closest('.guide-set');
+          const scope = pairedOnly && pair ? pair : card;
+          const matchSearch = !term || Array.from(scope.querySelectorAll('h2,h3,p,.tag'))
+            .map(el => el.textContent.trim()).join(' ').toLowerCase().includes(term);
+          const matchTag = selectedTag === 'all' || (pairedOnly
+            ? Boolean(pair)
+            : Array.from(card.querySelectorAll('.tag')).some(t => t.textContent.trim() === selectedTag));
           if (matchSearch && matchTag) { card.classList.remove('hidden'); visible++; }
           else card.classList.add('hidden');
         });

@@ -68,7 +68,12 @@ for card in cards:
         continue
 
     if title and href:
-        presentations.append({'title': title, 'href': href, 'tags': tags})
+        entry = {'title': title, 'href': href, 'tags': tags}
+        companion = card.select_one('a.companion')
+        if companion:
+            field = {'Patient guide': 'patientHref', 'Physician guide': 'physicianHref'}
+            entry[field[companion.get_text(strip=True)]] = companion['href']
+        presentations.append(entry)
 
 output_data = {
     "presentations": presentations,
